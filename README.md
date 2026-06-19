@@ -1,121 +1,123 @@
-# Projeto CDA
+# 🚀 CDA 2026 — Sistema de Ciclo de Desempenho e Avaliação
 
-Este pacote contém o sistema CDA separado em duas aplicações:
+O **CDA 2026** é uma plataforma corporativa premium no modelo SaaS voltada para a gestão de talentos, performance e avaliação de competências de colaboradores. Desenvolvido com tecnologias modernas, o sistema provê uma interface rápida, segura e de altíssima legibilidade para três perfis de usuários: Administradores, Gestores e Colaboradores.
 
+---
+
+## 🎨 Design System & Estética SaaS Premium
+O projeto foi totalmente refatorado para adotar uma identidade clara, moderna e com alta legibilidade:
+- **Tema Claro Premium**: Fundo minimalista em tons pastéis de cinza/azul (`#F4F6FB`), cards brancos estruturados e contraste elevado para evitar fadiga visual.
+- **Matriz Nine Box Interativa**: Grade 3x3 de Potencial vs. Desempenho totalmente responsiva e colorida com tons pastéis semânticos.
+- **Interface Responsiva**: Adaptada para desktops, tablets e dispositivos móveis.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+### Frontend (`cda-frontend/`)
+- **React** (v18)
+- **Rsbuild** (Empacotador ultra-rápido para tempos de compilação em torno de 1s)
+- **TailwindCSS** (Estilização utilitária moderna)
+- **Lucide React** (Pacote de ícones minimalistas)
+- **Axios** (Integração com a API do backend + interceptores de token)
+
+### Backend (`cda-backend/`)
+- **Node.js** com **TypeScript** e **Express**
+- **Prisma ORM** (Modelagem de dados e sincronização ágil)
+- **PostgreSQL** (Banco de dados relacional hospedado na nuvem via **Supabase**)
+- **Bcryptjs** (Criptografia unidirecional para segurança de senhas)
+- **JWT (JSON Web Token)** (Autenticação sem estado)
+
+---
+
+## 📂 Estrutura do Repositório
 ```text
-cda-backend/   API Node.js + Express + TypeScript + PostgreSQL
-cda-frontend/  Interface React + Rsbuild + Tailwind
-/docs          Documentação de apoio do projeto
+├── cda-backend/       # Servidor Node.js + Express + Prisma ORM
+├── cda-frontend/      # Aplicação Single Page Application (SPA) React + Rsbuild
+└── docs/              # Documentações adicionais e manuais do sistema
 ```
 
-## O que foi corrigido
+---
 
-- Corrigida a entrada principal do backend: `src/server.ts` agora usa `src/app.ts`, carregando todas as rotas registradas.
-- Corrigido o erro clássico de `app.use(...)` causado por router/exports inconsistentes.
-- Removida dependência direta de Firebase no frontend, que quebrava a compilação por falta de arquivos `../lib/firebase`.
-- Implementado fluxo de autenticação do frontend via API `/auth/login`, salvando `token` e `user` no `localStorage`.
-- Corrigido o arquivo quebrado `src/config/navigation.ts`.
-- Alinhados nomes de propriedades do usuário no frontend: `perfil` no lugar de `papel`.
-- Corrigidos ícones faltantes do menu lateral.
-- Ajustada dependência `bcrypt` para `bcryptjs`, evitando erro de instalação por binário nativo no Windows/Node mais recente.
-- Adicionadas dependências que estavam faltando no backend: `pg` e `@types/pg`.
-- Criados arquivos `.env.example` para backend e frontend.
-- Removido `.env` real do pacote para evitar exposição de credenciais.
+## ⚙️ Configuração e Execução Local
 
-## Como rodar no VS Code
+### Pré-requisitos
+- Node.js (v18 ou superior)
+- Banco de dados PostgreSQL ativo (ex: Supabase)
 
-### 1. Abrir o projeto
+---
 
-Abra a pasta `cda` no VS Code.
+### 1. Backend (`cda-backend`)
 
-### 2. Rodar o backend
+1. Entre na pasta do backend:
+   ```bash
+   cd cda-backend
+   ```
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+3. Crie um arquivo `.env` copiando o modelo de exemplo:
+   ```bash
+   cp .env.example .env
+   ```
+   *(No Windows PowerShell, use: `Copy-Item .env.example .env`)*
+4. Abra o arquivo `.env` e insira suas credenciais do Supabase nas variáveis `DATABASE_URL` e `DIRECT_URL`.
+5. Envie a modelagem de tabelas para o Supabase e gere os dados de testes:
+   ```bash
+   npm run prisma:push
+   npm run prisma:seed
+   ```
+6. Inicie a API de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+   *A API iniciará no endereço `http://localhost:3001`.*
 
-No terminal:
+---
 
-```bash
-cd cda-backend
-npm install
-copy .env.example .env
-npm run dev
-```
+### 2. Frontend (`cda-frontend`)
 
-No Windows PowerShell, se `copy` não funcionar:
+1. Entre na pasta do frontend:
+   ```bash
+   cd cda-frontend
+   ```
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+3. Crie o arquivo `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   *(No Windows PowerShell, use: `Copy-Item .env.example .env`)*
+4. Certifique-se de que a variável aponta para a porta correta do backend:
+   ```env
+   PUBLIC_API_URL=http://localhost:3001/api
+   ```
+5. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
+   *O site iniciará no endereço `http://localhost:3000`.*
 
-```powershell
-Copy-Item .env.example .env
-```
+---
 
-Depois edite o `.env` e coloque sua `DATABASE_URL` real.
+## 🔑 Contas de Teste Pré-Configuradas (Seed)
 
-Teste:
+O banco de dados vem pré-populado com as seguintes credenciais padrão (Senha para todos: **`cda123`**):
 
-```bash
-http://localhost:4000/api/health
-```
+| Nível de Acesso | E-mail | Senha | Ações Permitidas |
+| :--- | :--- | :--- | :--- |
+| **Administrador** | `admin@cda.com` | `cda123` | Gerenciar ciclos de desempenho, configurar quadrantes do Nine Box, cadastrar competências corporativas e gerenciar usuários. |
+| **Gestor** | `gestor@cda.com` | `cda123` | Visualizar matriz Nine Box da equipe, calcular métricas de competências, avaliar liderados e exportar relatórios CSV. |
+| **Colaborador** | `colaborador@cda.com` | `cda123` | Responder autoavaliação, acompanhar metas individuais de meritocracia e receber feedbacks. |
 
-Deve retornar:
+---
 
-```json
-{"status":"ok","service":"CDA Backend 2026"}
-```
+## 🔒 Boas Práticas de Segurança
+- **Arquivos `.env`** locais estão listados no `.gitignore` e **nunca** devem ser commitados no histórico do Git.
+- Mantenha sempre a sua senha de banco codificada de forma segura nas strings de conexão locais.
+- Ao atualizar as credenciais no Supabase, lembre-se de refletir no seu arquivo local `.env`.
 
-### 3. Rodar o frontend
-
-Abra outro terminal:
-
-```bash
-cd cda-frontend
-npm install
-copy .env.example .env
-npm run dev
-```
-
-No `.env` do frontend, deixe:
-
-```env
-PUBLIC_API_URL=http://localhost:4000/api
-```
-
-## Comandos de validação
-
-Backend:
-
-```bash
-cd cda-backend
-npm run build
-```
-
-Frontend:
-
-```bash
-cd cda-frontend
-npm run check
-npm run build
-```
-
-## Observações importantes
-
-- O backend depende de PostgreSQL/Supabase configurado em `DATABASE_URL`.
-- A rota `/api/health` funciona mesmo sem testar dados do banco.
-- O login depende de usuário cadastrado na tabela `usuario` com a senha hash correspondente.
-- A semeadura do banco (`npm run prisma:seed`) foi atualizada para criptografar as senhas automaticamente com `bcryptjs`.
-
-## Usuários de Teste
-
-Para facilitar o teste de todos os fluxos e papéis do sistema (Administrador, Gestor e Colaborador), utilize as seguintes credenciais pré-configuradas no banco através do seed:
-
-### 1. Administrador (ADMIN)
-- **E-mail**: `admin@cda.com`
-- **Senha**: `cda123`
-- **Acesso**: Acesso irrestrito a configurações de ciclos de desempenho, metas globais, cadastro de competências, controle de usuários e configuração do Nine Box.
-
-### 2. Gestor (GESTOR)
-- **E-mail**: `gestor@cda.com`
-- **Senha**: `cda123`
-- **Acesso**: Permissões de acompanhamento de equipe, visualização e cálculo da matriz Nine Box, relatórios analíticos e avaliação de colaboradores subordinados.
-
-### 3. Colaborador (COLABORADOR)
-- **E-mail**: `colaborador@cda.com`
-- **Senha**: `cda123`
-- **Acesso**: Autoavaliação de desempenho, consulta e acompanhamento de metas individuais e visualização de feedbacks.
 
