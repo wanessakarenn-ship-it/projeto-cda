@@ -43,53 +43,53 @@ export function CriarUsuario() {
       <button
         type="button"
         onClick={() => navigate('/admin/usuarios')}
-        className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-400 hover:text-slate-200 transition-colors"
+        className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-500 hover:text-slate-700 transition-colors"
       >
         <ArrowLeft size={16} />
         Voltar para Usuários
       </button>
 
-      <div className="glass-card p-8 border border-slate-800/80">
-        <h2 className="text-2xl font-black text-white tracking-tight mb-6">Novo Acesso CDA</h2>
+      <div className="bg-white p-8 border border-slate-200 rounded-[2rem] shadow-sm">
+        <h2 className="text-2xl font-black text-slate-900 tracking-tight mb-6">Novo Acesso CDA</h2>
         
         <form onSubmit={handleCreate} className="space-y-5">
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Nome Completo</label>
+            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Nome Completo</label>
             <input 
               type="text" 
               required
               placeholder="Ex: João Silva" 
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all" 
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all" 
               onChange={e => setFormData({...formData, nome: e.target.value})} 
             />
           </div>
 
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Email Corporativo</label>
+            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Email Corporativo</label>
             <input 
               type="email" 
               required
               placeholder="email@empresa.com" 
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
               onChange={e => setFormData({...formData, email: e.target.value})} 
             />
           </div>
 
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Senha Inicial</label>
+            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Senha Inicial</label>
             <input 
               type="password" 
               required
               placeholder="No mínimo 6 caracteres" 
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
               onChange={e => setFormData({...formData, senha: e.target.value})} 
             />
           </div>
 
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Perfil de Acesso</label>
+            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Perfil de Acesso</label>
             <select 
-              className="w-full rounded-xl border border-slate-800 bg-[#0F1424] px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all" 
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all" 
               value={formData.perfil}
               onChange={e => setFormData({...formData, perfil: e.target.value})}
             >
@@ -103,7 +103,7 @@ export function CriarUsuario() {
             type="submit" 
             disabled={loading}
             className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs text-white transition-all shadow-xl flex items-center justify-center gap-2 ${
-              loading ? 'bg-slate-800 text-slate-500' : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/10 active:scale-95'
+              loading ? 'bg-slate-200 text-slate-450 cursor-not-allowed shadow-none' : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/10 active:scale-95'
             }`}
           >
             {loading && <Loader2 size={14} className="animate-spin" />}

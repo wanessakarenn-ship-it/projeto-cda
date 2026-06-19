@@ -76,10 +76,10 @@ export const NineBoxConfigPage: React.FC = () => {
       {/* Cabeçalho */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-white tracking-tight">
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight">
             Configuração da Nine Box
           </h1>
-          <p className="text-sm text-slate-400 font-medium mt-1">
+          <p className="text-sm text-slate-500 font-medium mt-1">
             Personalize os nomes, definições e cores dos 9 quadrantes estratégicos.
           </p>
         </div>
@@ -96,11 +96,11 @@ export const NineBoxConfigPage: React.FC = () => {
       </header>
 
       {/* Alerta Informativo */}
-      <div className="bg-indigo-500/10 border border-indigo-500/20 rounded-[2rem] p-5 flex gap-4 items-center">
-        <div className="bg-slate-900/40 border border-slate-800 p-2 rounded-xl text-indigo-400">
+      <div className="bg-indigo-50 border border-indigo-100 rounded-3xl p-5 flex gap-4 items-center">
+        <div className="bg-white border border-indigo-200 p-2 rounded-xl text-indigo-600">
           <Info size={20} />
         </div>
-        <p className="text-xs text-indigo-300 leading-relaxed font-bold uppercase">
+        <p className="text-xs text-indigo-700 leading-relaxed font-bold uppercase">
           A matriz correlaciona <b>Potencial (Eixo X)</b> e <b>Desempenho (Eixo Y)</b>. 
           As alterações afetam diretamente os relatórios de sucessão de 2026.
         </p>
@@ -129,13 +129,13 @@ export const NineBoxConfigPage: React.FC = () => {
                   <span className="text-[9px] font-black uppercase tracking-widest text-slate-500">
                     Posição {item.posicao_x}x{item.posicao_y}
                   </span>
-                  <h3 className="text-base font-black text-slate-200 leading-none">
+                  <h3 className="text-base font-black text-slate-800 leading-none">
                     {item.nome_quadrante || 'Sem Nome'}
                   </h3>
                 </div>
               </div>
 
-              <div className="relative w-8 h-8 rounded-lg border-2 border-slate-800 overflow-hidden shadow-sm">
+              <div className="relative w-8 h-8 rounded-lg border-2 border-slate-200 overflow-hidden shadow-sm">
                 <input
                   type="color"
                   value={item.cor}
@@ -147,22 +147,22 @@ export const NineBoxConfigPage: React.FC = () => {
 
             <div className="space-y-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-400 ml-1">Rótulo</label>
+                <label className="text-[10px] font-black uppercase text-slate-500 ml-1">Rótulo</label>
                 <input
                   type="text"
                   value={item.nome_quadrante}
                   onChange={(e) => handleChange(item.id, 'nome_quadrante', e.target.value)}
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-650 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-400 ml-1">Definição do Perfil</label>
+                <label className="text-[10px] font-black uppercase text-slate-500 ml-1">Definição do Perfil</label>
                 <textarea
                   rows={3}
                   value={item.descricao}
                   onChange={(e) => handleChange(item.id, 'descricao', e.target.value)}
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-medium text-slate-300 focus:border-indigo-500 outline-none transition-all resize-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-medium text-slate-700 focus:border-indigo-655 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all resize-none"
                 />
               </div>
             </div>
@@ -171,8 +171,8 @@ export const NineBoxConfigPage: React.FC = () => {
       </div>
 
       {showSuccess && (
-        <div className="fixed bottom-8 right-8 flex items-center gap-3 bg-slate-900 border border-slate-800 text-white px-6 py-4 rounded-2xl shadow-2xl animate-in slide-in-from-right-10">
-          <CheckCircle className="text-emerald-400" size={20} />
+        <div className="fixed bottom-8 right-8 flex items-center gap-3 bg-white border border-slate-200 text-slate-800 px-6 py-4 rounded-2xl shadow-2xl animate-in slide-in-from-right-10">
+          <CheckCircle className="text-emerald-500" size={20} />
           <span className="text-sm font-bold uppercase tracking-tight">Matriz atualizada com sucesso!</span>
         </div>
       )}

@@ -67,10 +67,10 @@ export const UsuariosPage: React.FC = () => {
     <div className="space-y-8 animate-in fade-in duration-500 text-left">
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-white tracking-tight">
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight">
             Usuários do Sistema
           </h1>
-          <p className="text-sm text-slate-400 font-medium mt-1">
+          <p className="text-sm text-slate-500 font-medium mt-1">
             Controle quem pode administrar o ciclo de mérito e gerir equipes.
           </p>
         </div>
@@ -86,14 +86,14 @@ export const UsuariosPage: React.FC = () => {
       </header>
 
       {/* Barra de Busca Premium */}
-      <div className="flex items-center gap-3 w-full max-w-md bg-slate-900/60 border border-slate-800 rounded-2xl px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-indigo-500/30 focus-within:border-indigo-500 transition-all">
-        <Search size={18} className="text-slate-500" />
+      <div className="flex items-center gap-3 w-full max-w-md bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm focus-within:ring-2 focus-within:ring-indigo-500/10 focus-within:border-indigo-600 transition-all">
+        <Search size={18} className="text-slate-400" />
         <input
           type="text"
           placeholder="Buscar por nome ou e-mail..."
           value={filtro}
           onChange={(e) => setFiltro(e.target.value)}
-          className="flex-1 outline-none text-sm text-slate-200 placeholder-slate-500 bg-transparent"
+          className="flex-1 outline-none text-sm text-slate-800 placeholder-slate-400 bg-transparent"
         />
       </div>
 
@@ -101,23 +101,23 @@ export const UsuariosPage: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-900/40 border-b border-slate-800/60">
-                <th className="py-6 px-10 text-[11px] font-black uppercase tracking-[0.15em] text-slate-400">Colaborador</th>
-                <th className="py-6 px-6 text-[11px] font-black uppercase tracking-[0.15em] text-slate-400">Perfil de Acesso</th>
-                <th className="py-6 px-6 text-[11px] font-black uppercase tracking-[0.15em] text-slate-400">Status</th>
-                <th className="py-6 px-10 text-right text-[11px] font-black uppercase tracking-[0.15em] text-slate-400">Ações</th>
+              <tr className="bg-slate-50 border-b border-slate-200">
+                <th className="py-6 px-10 text-[11px] font-black uppercase tracking-[0.15em] text-slate-500">Colaborador</th>
+                <th className="py-6 px-6 text-[11px] font-black uppercase tracking-[0.15em] text-slate-500">Perfil de Acesso</th>
+                <th className="py-6 px-6 text-[11px] font-black uppercase tracking-[0.15em] text-slate-500">Status</th>
+                <th className="py-6 px-10 text-right text-[11px] font-black uppercase tracking-[0.15em] text-slate-500">Ações</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-slate-200">
+            <tbody className="divide-y divide-slate-200/80 text-slate-700">
               {usuariosFiltrados.map((usuario) => (
-                <tr key={usuario.id} className="group hover:bg-[#131A2C]/40 transition-colors">
+                <tr key={usuario.id} className="group hover:bg-slate-50/60 transition-colors">
                   <td className="py-6 px-10">
                     <div className="flex flex-col">
-                      <span className="text-base font-bold text-slate-200 group-hover:text-indigo-400 transition-colors">
+                      <span className="text-base font-bold text-slate-800 group-hover:text-indigo-600 transition-colors">
                         {usuario.nome}
                       </span>
-                      <span className="text-xs text-slate-500 flex items-center gap-1 mt-0.5">
-                        <Mail size={12} className="text-slate-600" />
+                      <span className="text-xs text-slate-450 flex items-center gap-1 mt-0.5">
+                        <Mail size={12} className="text-slate-400" />
                         {usuario.email}
                       </span>
                     </div>
@@ -126,13 +126,13 @@ export const UsuariosPage: React.FC = () => {
                   <td className="py-6 px-6">
                     <div className="flex items-center gap-2">
                       <div className={`p-1.5 rounded-lg border ${
-                        usuario.perfil === 'ADMIN' ? 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400' : 
-                        usuario.perfil === 'GESTOR' ? 'bg-amber-500/10 border-amber-500/20 text-amber-400' : 
-                        'bg-slate-800/40 border-slate-700/30 text-slate-400'
+                        usuario.perfil === 'ADMIN' ? 'bg-indigo-50 border-indigo-150 text-indigo-700' : 
+                        usuario.perfil === 'GESTOR' ? 'bg-amber-50 border-amber-150 text-amber-700' : 
+                        'bg-slate-50 border-slate-200 text-slate-600'
                       }`}>
                         <Shield size={14} />
                       </div>
-                      <span className="text-[11px] font-black text-slate-300 uppercase tracking-wider">
+                      <span className="text-[11px] font-black text-slate-700 uppercase tracking-wider">
                         {usuario.perfil}
                       </span>
                     </div>
@@ -143,8 +143,8 @@ export const UsuariosPage: React.FC = () => {
                       onClick={() => toggleStatus(usuario.id, usuario.ativo)}
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border ${
                         usuario.ativo 
-                          ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/20' 
-                          : 'bg-rose-500/10 border-rose-500/20 text-rose-400 hover:bg-rose-500/20'
+                          ? 'bg-emerald-50 border-emerald-100 text-emerald-700 hover:bg-emerald-100/60' 
+                          : 'bg-rose-50 border-rose-100 text-rose-700 hover:bg-rose-100/60'
                       }`}
                     >
                       {usuario.ativo ? <UserCheck size={12} /> : <UserX size={12} />}
@@ -153,7 +153,7 @@ export const UsuariosPage: React.FC = () => {
                   </td>
 
                   <td className="py-6 px-10 text-right">
-                    <button className="p-2 text-slate-500 hover:text-slate-300 hover:bg-slate-800/50 rounded-xl transition-all">
+                    <button className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-50 rounded-xl transition-all">
                       <MoreHorizontal size={18} />
                     </button>
                   </td>

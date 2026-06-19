@@ -114,17 +114,17 @@ export const CiclosPage: React.FC = () => {
   const renderStatus = (status: Ciclo['status']) => {
     const configs = {
       ATIVO: { 
-        style: "text-emerald-400 bg-emerald-500/10 border-emerald-500/20", 
+        style: "text-emerald-700 bg-emerald-50 border-emerald-200/50", 
         label: "Em Andamento", 
         icon: <CheckCircle size={12} /> 
       },
       PLANEJADO: { 
-        style: "text-amber-400 bg-amber-500/10 border-amber-500/20", 
+        style: "text-amber-700 bg-amber-50 border-amber-200/50", 
         label: "Agendado", 
         icon: <Clock size={12} /> 
       },
       FINALIZADO: { 
-        style: "text-slate-400 bg-slate-800/30 border-slate-700/50", 
+        style: "text-slate-600 bg-slate-100 border-slate-200", 
         label: "Encerrado", 
         icon: <Archive size={12} /> 
       }
@@ -144,57 +144,57 @@ export const CiclosPage: React.FC = () => {
     <div className="space-y-8 animate-in fade-in duration-500 text-left">
       <header className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-1">
-          <h1 className="text-3xl font-black text-white tracking-tight">
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight">
             Ciclos de Desempenho
           </h1>
-          <p className="text-sm text-slate-400 font-medium">
+          <p className="text-sm text-slate-500 font-medium">
             Gerencie o cronograma estratégico e janelas de avaliação no PostgreSQL.
           </p>
         </div>
 
         <button
           onClick={handleOpenNew}
-          className="flex items-center justify-center gap-3 px-8 py-4 rounded-[1.25rem] bg-indigo-600 text-white text-sm font-black uppercase tracking-widest hover:bg-indigo-700 active:scale-95 transition-all shadow-xl shadow-indigo-500/10 shrink-0"
+          className="flex items-center justify-center gap-3 px-8 py-4 rounded-[1.25rem] bg-indigo-600 text-white text-sm font-black uppercase tracking-widest hover:bg-indigo-700 active:scale-95 transition-all shadow-md shadow-indigo-500/5 shrink-0"
         >
           <PlusCircle size={20} />
           Novo Ciclo
         </button>
       </header>
 
-      <div className="glass-card overflow-hidden">
+      <div className="glass-card overflow-hidden shadow-sm">
         {loading ? (
-          <div className="py-24 flex flex-col items-center gap-4 text-slate-400">
-            <Loader2 className="animate-spin text-indigo-500" size={40} />
+          <div className="py-24 flex flex-col items-center gap-4 text-slate-500">
+            <Loader2 className="animate-spin text-indigo-650" size={40} />
             <p className="text-xs font-black uppercase tracking-widest">Consultando Banco de Dados...</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-900/40 border-b border-slate-800/60">
-                  <th className="py-6 px-10 text-[11px] font-black uppercase tracking-[0.15em] text-slate-400">Identificação</th>
-                  <th className="py-6 px-6 text-[11px] font-black uppercase tracking-[0.15em] text-slate-400">Vigência (Timeline)</th>
-                  <th className="py-6 px-6 text-[11px] font-black uppercase tracking-[0.15em] text-slate-400 text-center">Status</th>
-                  <th className="py-6 px-10 text-right text-[11px] font-black uppercase tracking-[0.15em] text-slate-400">Ações</th>
+                <tr className="bg-slate-50 border-b border-slate-200">
+                  <th className="py-6 px-10 text-[11px] font-black uppercase tracking-[0.15em] text-slate-500">Identificação</th>
+                  <th className="py-6 px-6 text-[11px] font-black uppercase tracking-[0.15em] text-slate-500">Vigência (Timeline)</th>
+                  <th className="py-6 px-6 text-[11px] font-black uppercase tracking-[0.15em] text-slate-500 text-center">Status</th>
+                  <th className="py-6 px-10 text-right text-[11px] font-black uppercase tracking-[0.15em] text-slate-500">Ações</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 text-slate-200">
+              <tbody className="divide-y divide-slate-100 text-slate-700">
                 {ciclos.map((ciclo) => (
-                  <tr key={ciclo.id} className="group hover:bg-[#131A2C]/40 transition-all">
+                  <tr key={ciclo.id} className="group hover:bg-slate-50/50 transition-all">
                     <td className="py-7 px-10">
                       <div className="flex flex-col">
-                        <span className="text-base font-black text-slate-200 group-hover:text-indigo-400 transition-colors">
+                        <span className="text-base font-black text-slate-800 group-hover:text-indigo-600 transition-colors">
                           {ciclo.nome}
                         </span>
-                        <span className="text-[9px] font-bold text-slate-500 uppercase">Ref: #{ciclo.id}</span>
+                        <span className="text-[9px] font-bold text-slate-400 uppercase">Ref: #{ciclo.id}</span>
                       </div>
                     </td>
 
                     <td className="py-7 px-6">
-                      <div className="flex items-center gap-3 text-slate-300 font-bold text-[11px] bg-slate-800/40 w-fit px-4 py-2 rounded-2xl border border-slate-700/30 shadow-sm">
-                        <Calendar size={14} className="text-indigo-400" />
+                      <div className="flex items-center gap-3 text-slate-650 font-bold text-[11px] bg-slate-50 w-fit px-4 py-2 rounded-2xl border border-slate-200/60 shadow-sm">
+                        <Calendar size={14} className="text-indigo-600" />
                         <span>{new Date(ciclo.data_inicio).toLocaleDateString()}</span>
-                        <span className="text-slate-500">até</span>
+                        <span className="text-slate-400">até</span>
                         <span>{new Date(ciclo.data_fim).toLocaleDateString()}</span>
                       </div>
                     </td>
@@ -221,16 +221,16 @@ export const CiclosPage: React.FC = () => {
 
         {!loading && ciclos.length === 0 && (
           <div className="py-24 text-center">
-             <Calendar size={48} className="mx-auto text-slate-700 mb-4" />
-             <h3 className="text-lg font-black text-slate-400">Sem ciclos no PostgreSQL</h3>
-             <p className="text-sm text-slate-500">Inicie um novo ciclo estratégico para 2026.</p>
+             <Calendar size={48} className="mx-auto text-slate-300 mb-4" />
+             <h3 className="text-lg font-black text-slate-500">Sem ciclos no PostgreSQL</h3>
+             <p className="text-sm text-slate-400">Inicie um novo ciclo estratégico para 2026.</p>
           </div>
         )}
       </div>
 
-      <div className="flex items-start gap-3 p-6 bg-indigo-500/10 border border-indigo-500/20 rounded-[2rem]">
-        <AlertCircle className="text-indigo-400 shrink-0 mt-0.5" size={18} />
-        <p className="text-[11px] font-bold text-indigo-300 leading-relaxed uppercase">
+      <div className="flex items-start gap-3 p-6 bg-indigo-50 border border-indigo-200/50 rounded-[2rem]">
+        <AlertCircle className="text-indigo-600 shrink-0 mt-0.5" size={18} />
+        <p className="text-[11px] font-bold text-indigo-700 leading-relaxed uppercase">
           Apenas um ciclo pode estar "Ativo" por vez para integridade dos cálculos.
         </p>
       </div>
@@ -240,55 +240,55 @@ export const CiclosPage: React.FC = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <form 
             onSubmit={handleSave}
-            className="glass-card max-w-md w-full p-8 space-y-6 animate-in zoom-in-95 duration-200 border border-slate-800/80 text-left bg-[#0F1424]/95"
+            className="bg-white max-w-md w-full p-8 space-y-6 animate-in zoom-in-95 duration-200 border border-slate-200/80 text-left rounded-[2.5rem] shadow-2xl"
           >
-            <h2 className="text-xl font-black text-white tracking-tight">
+            <h2 className="text-xl font-black text-slate-900 tracking-tight">
               {editingCiclo ? `Editar Ciclo #${editingCiclo.id}` : 'Novo Ciclo de Desempenho'}
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Nome do Ciclo</label>
+                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Nome do Ciclo</label>
                 <input 
                   type="text" 
                   required
                   value={nome}
                   onChange={e => setNome(e.target.value)}
                   placeholder="Ex: Ciclo Anual 2026"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 placeholder-slate-400 focus:border-indigo-600 focus:bg-white outline-none transition-all focus:ring-2 focus:ring-indigo-500/10"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Data Início</label>
+                  <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Data Início</label>
                   <input 
                     type="date" 
                     required
                     value={dataInicio}
                     onChange={e => setDataInicio(e.target.value)}
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none transition-all focus:ring-2 focus:ring-indigo-500/10"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Data Fim</label>
+                  <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Data Fim</label>
                   <input 
                     type="date" 
                     required
                     value={dataFim}
                     onChange={e => setDataFim(e.target.value)}
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none transition-all focus:ring-2 focus:ring-indigo-500/10"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Status</label>
+                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Status</label>
                 <select
                   value={status}
                   onChange={e => setStatus(e.target.value as any)}
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none transition-all focus:ring-2 focus:ring-indigo-500/10"
                 >
                   <option value="PLANEJADO">Agendado (Planejado)</option>
                   <option value="ATIVO">Em Andamento (Ativo)</option>
@@ -297,13 +297,13 @@ export const CiclosPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-slate-100">
               {editingCiclo ? (
                 <button
                   type="button"
                   onClick={handleExcluir}
                   disabled={savingCiclo}
-                  className="px-5 py-2.5 bg-rose-500/10 hover:bg-rose-500 hover:text-white border border-rose-500/20 text-rose-400 rounded-xl text-xs font-black uppercase tracking-wider transition-all disabled:opacity-50"
+                  className="px-5 py-2.5 bg-rose-50 hover:bg-rose-600 hover:text-white border border-rose-200 text-rose-600 rounded-xl text-xs font-black uppercase tracking-wider transition-all disabled:opacity-50"
                 >
                   Remover
                 </button>
@@ -313,7 +313,7 @@ export const CiclosPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-5 py-2.5 border border-slate-800 text-slate-400 hover:text-slate-200 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+                  className="px-5 py-2.5 border border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
                 >
                   Cancelar
                 </button>

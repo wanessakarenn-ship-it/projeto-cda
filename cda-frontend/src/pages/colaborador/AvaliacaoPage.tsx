@@ -64,24 +64,24 @@ export const AvaliacaoPage: React.FC = () => {
         
         <header className="flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-black text-white tracking-tight">
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight">
               Avaliação de Competências
             </h2>
-            <p className="text-sm text-slate-400 font-medium mt-1">
+            <p className="text-sm text-slate-500 font-medium mt-1">
               Ciclo {avaliacao.ciclo} • Status: {avaliacao.status}
             </p>
           </div>
 
           <div
-            className="px-4 py-2 rounded-xl text-xs font-black uppercase border bg-indigo-500/10 border-indigo-500/25 text-indigo-400 shadow-xl shadow-indigo-500/5"
+            className="px-4 py-2 rounded-xl text-xs font-black uppercase border bg-indigo-50 border-indigo-200/50 text-indigo-600 shadow-sm"
           >
             Aderência: {performance.aderencia}%
           </div>
         </header>
 
         {/* Lista de Competências */}
-        <section className="glass-card border border-slate-800/80 overflow-hidden">
-          <div className="divide-y divide-slate-800/60">
+        <section className="glass-card border border-slate-200/80 overflow-hidden shadow-sm">
+          <div className="divide-y divide-slate-100">
             {competencias.map((comp) => (
               <CompetenciaRow
                 key={comp.id}
@@ -99,12 +99,12 @@ export const AvaliacaoPage: React.FC = () => {
         <section
           className={`rounded-[2rem] p-6 border transition-all ${
             carreira.isElegivel
-              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400 shadow-lg shadow-emerald-500/5'
-              : 'bg-amber-500/10 border-amber-500/20 text-amber-400 shadow-lg shadow-amber-500/5'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800 shadow-sm'
+              : 'bg-amber-50 border-amber-200 text-amber-800 shadow-sm'
           }`}
         >
           <div className="flex items-center gap-3">
-             {carreira.isElegivel ? <ShieldCheck size={20} /> : <Trophy size={20} className="opacity-50" />}
+             {carreira.isElegivel ? <ShieldCheck size={20} className="text-emerald-600" /> : <Trophy size={20} className="text-amber-600" />}
              <h3 className="text-sm font-black uppercase tracking-wider">Status de Carreira</h3>
           </div>
           <p className="text-sm mt-2 font-medium leading-relaxed">

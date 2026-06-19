@@ -51,7 +51,7 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
 
         {/* Marcador de meta */}
         <div
-          className="absolute top-0 h-full w-1 bg-slate-900 rounded-full"
+          className="absolute top-0 h-full w-1 bg-slate-400 rounded-full"
           style={{ left: `${safeTarget}%` }}
           title={`Meta: ${safeTarget}%`}
         />

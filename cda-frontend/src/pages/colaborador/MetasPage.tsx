@@ -46,17 +46,17 @@ export const MetasPage: React.FC = () => {
       {/* Título e Contexto */}
       <header className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-white tracking-tight">
+          <h1 className="text-3xl font-black text-slate-900 tracking-tight">
             Metas do Ciclo
           </h1>
-          <p className="text-sm text-slate-400 font-medium mt-1">
-            Olá, <span className="font-bold text-slate-200">{user?.nome}</span> • 
+          <p className="text-sm text-slate-500 font-medium mt-1">
+            Olá, <span className="font-bold text-slate-850">{user?.nome}</span> • 
             Ciclo {avaliacao.ciclo}
           </p>
         </div>
         
         {/* Badge de Perfil vindo do Backend */}
-        <div className="hidden md:block px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-lg text-[10px] font-black text-indigo-400 uppercase tracking-widest">
+        <div className="hidden md:block px-4 py-1.5 bg-indigo-50 border border-indigo-200/50 rounded-lg text-[10px] font-black text-indigo-600 uppercase tracking-widest">
           Nível de Acesso: {user?.perfil}
         </div>
       </header>
@@ -66,7 +66,7 @@ export const MetasPage: React.FC = () => {
         <SummaryCard
           value={mockMetas.length}
           label="Metas Definidas"
-          icon={<Target size={22} className="text-indigo-400" />}
+          icon={<Target size={22} className="text-indigo-600" />}
         />
 
         <SummaryCard
@@ -79,18 +79,18 @@ export const MetasPage: React.FC = () => {
         <SummaryCard
           value={`${taxaConclusao}%`}
           label="Taxa de Conclusão"
-          icon={<TrendingUp size={22} className={taxaConclusao > 70 ? "text-emerald-500" : "text-amber-500"} />}
+          icon={<TrendingUp size={22} className={taxaConclusao > 70 ? "text-emerald-600" : "text-amber-500"} />}
           isPositive={taxaConclusao >= 100}
         />
       </section>
 
       {/* Lista de Metas */}
-      <section className="glass-card p-8 border border-slate-800/80 transition-all hover:shadow-md">
+      <section className="glass-card p-8 border border-slate-200/80 shadow-sm transition-all hover:shadow-md">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-lg font-black text-slate-200">
+          <h2 className="text-lg font-black text-slate-900">
             Detalhamento das Metas
           </h2>
-          <span className="text-[10px] font-black text-slate-400 bg-slate-900/60 border border-slate-800 px-3 py-1 rounded-xl">
+          <span className="text-[10px] font-black text-slate-500 bg-slate-50 border border-slate-200 px-3 py-1 rounded-xl">
             {avaliacao.status.toUpperCase()}
           </span>
         </div>
@@ -111,8 +111,8 @@ export const MetasPage: React.FC = () => {
                   <div className={`w-1.5 h-1.5 rounded-full ${isAlcancada ? 'bg-emerald-500' : 'bg-amber-400 animate-pulse'}`} />
                   <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">
                     Status: {isAlcancada ? 
-                      <span className="text-emerald-400">Meta Alcançada</span> : 
-                      <span className="text-amber-400">Em andamento</span>
+                      <span className="text-emerald-600">Meta Alcançada</span> : 
+                      <span className="text-amber-600">Em andamento</span>
                     }
                   </p>
                 </div>
@@ -123,9 +123,9 @@ export const MetasPage: React.FC = () => {
       </section>
 
       {/* Rodapé de Ajuda */}
-      <footer className="text-center p-6 border-t border-dashed border-slate-800/60">
+      <footer className="text-center p-6 border-t border-dashed border-slate-250/60">
         <p className="text-xs text-slate-500">
-          Dúvidas sobre a definição de metas? <a href="#" className="text-indigo-400 font-bold hover:text-indigo-300 hover:underline">Consulte o Guia de OKRs CDA</a>
+          Dúvidas sobre a definição de metas? <a href="#" className="text-indigo-600 font-bold hover:text-indigo-800 hover:underline">Consulte o Guia de OKRs CDA</a>
         </p>
       </footer>
     </div>

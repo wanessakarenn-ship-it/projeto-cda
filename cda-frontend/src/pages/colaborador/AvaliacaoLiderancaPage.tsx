@@ -39,16 +39,16 @@ export function AvaliacaoLideranca() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 text-left">
-      <div className="glass-card p-8 border border-slate-800/80">
-        <h1 className="text-3xl font-black text-white tracking-tight">Avaliar minha Liderança</h1>
-        <p className="text-sm text-slate-400 mt-2 mb-8">
+      <div className="glass-card p-8 border border-slate-200/85 shadow-sm">
+        <h1 className="text-3xl font-black text-slate-900 tracking-tight">Avaliar minha Liderança</h1>
+        <p className="text-sm text-slate-500 mt-2 mb-8">
           Sua avaliação é fundamental para o desenvolvimento dos nossos gestores e da cultura da empresa.
         </p>
 
         <div className="space-y-6">
           {/* Avaliação de Suporte */}
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-3">
+            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-3">
               O quanto seu gestor te dá suporte no dia a dia? (1 a 5)
             </label>
             <div className="flex gap-4">
@@ -59,8 +59,8 @@ export function AvaliacaoLideranca() {
                   onClick={() => setFeedback({ ...feedback, suporte: num })}
                   className={`w-10 h-10 rounded-full border text-xs font-black transition-all ${
                     feedback.suporte === num 
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-500/20' 
-                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-indigo-500/50 hover:bg-[#131A2C]/60'
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20' 
+                    : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-600 hover:bg-indigo-50/20'
                   }`}
                 >
                   {num}
@@ -71,7 +71,7 @@ export function AvaliacaoLideranca() {
 
           {/* Avaliação de Clareza */}
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-3">
+            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-3">
               As metas e expectativas são passadas com clareza? (1 a 5)
             </label>
             <div className="flex gap-4">
@@ -82,8 +82,8 @@ export function AvaliacaoLideranca() {
                   onClick={() => setFeedback({ ...feedback, clareza: num })}
                   className={`w-10 h-10 rounded-full border text-xs font-black transition-all ${
                     feedback.clareza === num 
-                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-500/20' 
-                    : 'bg-slate-900 border-slate-800 text-slate-400 hover:border-indigo-500/50 hover:bg-[#131A2C]/60'
+                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20' 
+                    : 'bg-white border-slate-200 text-slate-600 hover:border-indigo-600 hover:bg-indigo-50/20'
                   }`}
                 >
                   {num}
@@ -94,11 +94,11 @@ export function AvaliacaoLideranca() {
 
           {/* Comentário Aberto */}
           <div>
-            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-2">
+            <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-2">
               Comentários adicionais (Opcional)
             </label>
             <textarea 
-              className="w-full rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs font-medium text-slate-200 focus:border-indigo-500 outline-none transition-all resize-none" 
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs font-medium text-slate-800 focus:border-indigo-600 focus:bg-white outline-none transition-all resize-none focus:ring-2 focus:ring-indigo-500/10" 
               rows={4}
               placeholder="O que seu gestor poderia fazer melhor?"
               value={feedback.comentario}
@@ -110,8 +110,8 @@ export function AvaliacaoLideranca() {
             type="button"
             onClick={enviarFeedback} 
             disabled={enviando}
-            className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs text-white transition-all shadow-xl flex items-center justify-center gap-2 ${
-              enviando ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/10 active:scale-95'
+            className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs text-white transition-all shadow-md flex items-center justify-center gap-2 ${
+              enviando ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/5 active:scale-95'
             }`}
           >
             {enviando ? 'Enviando...' : 'Enviar Feedback'}

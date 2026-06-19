@@ -32,17 +32,17 @@ export const EvaluatorCard: React.FC<EvaluatorCardProps> = ({
           <img
             src={avatar}
             alt={`Avatar de ${name}`}
-            className="w-8 h-8 rounded-full border border-slate-800"
+            className="w-8 h-8 rounded-full border border-slate-200"
             loading="lazy"
           />
-          <span className="text-sm font-bold text-slate-200 truncate max-w-[120px]">
+          <span className="text-sm font-bold text-slate-850 truncate max-w-[120px]">
             {name}
           </span>
         </div>
 
         {/* Status */}
         <div className="flex items-center gap-4">
-          <span className="text-xs font-bold text-slate-400">
+          <span className="text-xs font-bold text-slate-500">
             ⚖️ {percentage}
           </span>
 
@@ -51,7 +51,7 @@ export const EvaluatorCard: React.FC<EvaluatorCardProps> = ({
 
             <span
               className={`text-[11px] font-bold ${
-                isPendente ? 'text-slate-400' : 'text-emerald-400'
+                isPendente ? 'text-slate-500' : 'text-emerald-600'
               }`}
             >
               {isPendente ? 'Pendente' : 'Realizada'}

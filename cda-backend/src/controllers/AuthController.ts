@@ -35,13 +35,13 @@ export class AuthController {
       const usuario = rows[0];
 
       if (!usuario) {
-        return res.status(401).json({ message: 'USUARIO_OU_SENHA_INVALIDOS' });
+        return res.status(401).json({ message: 'USUARIO_NAO_ENCONTRADO' });
       }
 
       const senhaValida = await bcrypt.compare(senha, usuario.senha);
 
       if (!senhaValida) {
-        return res.status(401).json({ message: 'USUARIO_OU_SENHA_INVALIDOS' });
+        return res.status(401).json({ message: 'SENHA_INVALIDA' });
       }
 
       const payload: JwtPayload = {

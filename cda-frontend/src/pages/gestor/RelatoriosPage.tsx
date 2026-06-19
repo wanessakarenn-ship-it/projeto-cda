@@ -270,17 +270,17 @@ export const RelatoriosPage: React.FC = () => {
       {/* Cabeçalho */}
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             Relatórios Estratégicos
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
-            Visualização de <span className="font-bold text-indigo-400">{user?.perfil}</span> • Indicadores do Ciclo 2026
+          <p className="text-sm text-slate-500 mt-1">
+            Visualização de <span className="font-bold text-indigo-600">{user?.perfil}</span> • Indicadores do Ciclo 2026
           </p>
         </div>
         
-        <div className="flex items-center gap-2 bg-[#131A2C]/60 p-1.5 rounded-2xl border border-slate-800/80 shrink-0">
+        <div className="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm shrink-0">
           <button className="px-4 py-1.5 text-[10px] font-black uppercase bg-indigo-600 text-white rounded-xl shadow-sm">Individual</button>
-          <button className="px-4 py-1.5 text-[10px] font-black uppercase text-slate-400 hover:text-slate-200">Equipe</button>
+          <button className="px-4 py-1.5 text-[10px] font-black uppercase text-slate-500 hover:text-slate-800">Equipe</button>
         </div>
       </header>
 
@@ -311,29 +311,29 @@ export const RelatoriosPage: React.FC = () => {
       </section>
 
       {/* Lista de Relatórios com Feedback de Loading */}
-      <section className="glass-card overflow-hidden text-left">
-        <div className="px-8 py-6 border-b border-slate-800/80 bg-slate-900/10 flex items-center justify-between">
-          <h2 className="text-xs font-black text-indigo-400 uppercase tracking-[0.2em]">
+      <section className="bg-white rounded-[2rem] shadow-sm overflow-hidden border border-slate-200 text-left">
+        <div className="px-8 py-6 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
+          <h2 className="text-xs font-black text-indigo-600 uppercase tracking-[0.2em]">
             Documentos Disponíveis
           </h2>
-          <span className="text-[10px] font-bold text-slate-400">Total: {relatorios.length}</span>
+          <span className="text-[10px] font-bold text-slate-500">Total: {relatorios.length}</span>
         </div>
 
-        <div className="divide-y divide-slate-800/60">
+        <div className="divide-y divide-slate-200/80">
           {relatorios.map((relatorio) => (
             <div
               key={relatorio.id}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-8 py-5 hover:bg-[#131A2C]/40 transition-all group"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-8 py-5 hover:bg-slate-50/60 transition-all group"
             >
               <div className="flex items-center gap-4">
-                <div className="p-3 rounded-2xl bg-slate-800/50 border border-slate-700/30 text-indigo-400">
+                <div className="p-3 rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-600">
                   {relatorio.tipo === 'PDF' ? <FileText size={20} /> : <FileSpreadsheet size={20} />}
                 </div>
                 <div>
-                  <p className="text-sm font-black text-slate-200 group-hover:text-indigo-400 transition-colors">
+                  <p className="text-sm font-black text-slate-850 group-hover:text-indigo-600 transition-colors">
                     {relatorio.titulo}
                   </p>
-                  <p className="text-xs text-slate-400 font-medium mt-0.5">
+                  <p className="text-xs text-slate-550 font-medium mt-0.5">
                     {relatorio.descricao}
                   </p>
                 </div>
@@ -343,7 +343,7 @@ export const RelatoriosPage: React.FC = () => {
                 type="button"
                 disabled={isGenerating !== null}
                 onClick={() => handleGenerateReport(relatorio.id)}
-                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-slate-800/50 disabled:text-slate-500 transition-all active:scale-95 shrink-0 w-full sm:w-auto"
+                className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-widest bg-indigo-600 text-white hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-400 transition-all active:scale-95 shrink-0 w-full sm:w-auto"
               >
                 {isGenerating === relatorio.id ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -358,17 +358,17 @@ export const RelatoriosPage: React.FC = () => {
       </section>
 
       {/* Footer Informativo */}
-      <div className="bg-gradient-to-r from-indigo-950/60 to-purple-950/60 border border-indigo-500/20 rounded-[2rem] p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative backdrop-blur-md">
+      <div className="bg-gradient-to-r from-indigo-55 to-indigo-100/50 border border-indigo-200 rounded-[2.5rem] p-8 text-indigo-950 flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden relative backdrop-blur-md">
         <div className="relative z-10 text-left">
-          <h3 className="text-lg font-black">Exportação em Massa</h3>
-          <p className="text-sm opacity-80 max-w-md mt-1">
+          <h3 className="text-lg font-black text-indigo-950">Exportação em Massa</h3>
+          <p className="text-sm text-indigo-700 max-w-md mt-1">
             Precisa de todos os dados brutos? Gere um arquivo CSV completo com todas as avaliações deste ciclo.
           </p>
         </div>
         <button
           onClick={generateDadosBrutosReport}
           disabled={isGenerating !== null}
-          className="relative z-10 px-8 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-800/50 disabled:text-slate-500 font-black text-white rounded-2xl shadow-xl transition-all active:scale-95 flex items-center gap-2 w-full md:w-auto justify-center"
+          className="relative z-10 px-8 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-200 disabled:text-slate-450 font-black text-white rounded-2xl shadow-xl transition-all active:scale-95 flex items-center gap-2 w-full md:w-auto justify-center"
         >
           {isGenerating === 999 ? (
             <Loader2 size={16} className="animate-spin" />

@@ -117,10 +117,10 @@ export const MetasGlobaisPage: React.FC = () => {
     <div className="space-y-8 animate-in fade-in duration-500 text-left">
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-white tracking-tight">
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">
             Metas Globais
           </h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="text-sm text-slate-500 mt-1">
             Defina os OKRs e diretrizes no PostgreSQL que norteiam o CDA 2026.
           </p>
         </div>
@@ -137,15 +137,15 @@ export const MetasGlobaisPage: React.FC = () => {
 
       {/* Validação de Pesos Dinâmica */}
       <div className={`p-4 rounded-2xl border flex items-center justify-between transition-colors ${
-        totalPeso === 100 ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300' : 'bg-amber-500/10 border-amber-500/20 text-amber-300'
+        totalPeso === 100 ? 'bg-emerald-50 border-emerald-100 text-emerald-700' : 'bg-amber-50 border-amber-100 text-amber-700'
       }`}>
         <div className="flex items-center gap-3">
-          <Info size={18} className={totalPeso === 100 ? 'text-emerald-400' : 'text-amber-400'} />
+          <Info size={18} className={totalPeso === 100 ? 'text-emerald-600' : 'text-amber-600'} />
           <p className="text-xs font-medium">
             A soma das metas globais deve ser <b>100%</b>.
           </p>
         </div>
-        <span className={`text-sm font-black ${totalPeso === 100 ? 'text-emerald-400' : 'text-white'}`}>
+        <span className={`text-sm font-black ${totalPeso === 100 ? 'text-emerald-750' : 'text-slate-900'}`}>
           Total: {totalPeso}%
         </span>
       </div>
@@ -154,48 +154,48 @@ export const MetasGlobaisPage: React.FC = () => {
         {metas.map((meta) => (
           <div
             key={meta.id}
-            className="group bg-[#131A2C]/65 border border-slate-800/80 rounded-[1.5rem] p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300"
+            className="group bg-white border border-slate-200 rounded-[1.5rem] p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-indigo-500/50 hover:shadow-xl hover:shadow-indigo-500/5 transition-all duration-300"
           >
             <div className="flex flex-1 gap-5">
-              <div className="w-14 h-14 rounded-2xl bg-slate-800/50 border border-slate-700/30 text-indigo-400 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors shrink-0">
+              <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100/60 text-indigo-600 flex items-center justify-center group-hover:bg-indigo-600 group-hover:text-white transition-colors shrink-0">
                 <Target size={24} />
               </div>
 
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-base font-bold text-slate-200 tracking-tight">
+                  <h3 className="text-base font-bold text-slate-800 tracking-tight">
                     {meta.titulo}
                   </h3>
-                  <ArrowUpRight size={14} className="text-slate-500 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowUpRight size={14} className="text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </div>
-                <p className="text-sm text-slate-400 leading-relaxed max-w-2xl">
+                <p className="text-sm text-slate-650 leading-relaxed max-w-2xl">
                   {meta.descricao}
                 </p>
                 
                 <div className="flex items-center gap-4 pt-2">
-                  <div className="flex items-center gap-1.5 px-3 py-1 bg-slate-800/40 border border-slate-700/30 rounded-full text-[10px] font-black text-indigo-300 uppercase tracking-tight">
+                  <div className="flex items-center gap-1.5 px-3 py-1 bg-indigo-50 border border-indigo-100 rounded-full text-[10px] font-black text-indigo-600 uppercase tracking-tight">
                     Peso: {meta.peso}%
                   </div>
                   <div className="flex items-center gap-1.5 text-xs font-bold text-slate-500">
-                    <Calendar size={14} className="text-indigo-400" />
+                    <Calendar size={14} className="text-indigo-600" />
                     Prazo: {new Date(meta.prazo).toLocaleDateString('pt-BR')}
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-end border-t border-slate-800/40 md:border-t-0 pt-4 md:pt-0 gap-2">
+            <div className="flex items-center justify-end border-t border-slate-100 md:border-t-0 pt-4 md:pt-0 gap-2">
               <button
                 type="button"
                 onClick={() => handleOpenEdit(meta)}
-                className="px-4 py-2 text-xs font-bold text-slate-400 hover:text-white hover:bg-[#131A2C] rounded-xl transition-all"
+                className="px-4 py-2 text-xs font-bold text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 rounded-xl transition-all"
               >
                 Editar
               </button>
               <button
                 type="button"
                 onClick={() => handleRemover(meta.id)}
-                className="p-2 text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all"
+                className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all"
               >
                 <Trash2 size={18} />
               </button>
@@ -204,9 +204,9 @@ export const MetasGlobaisPage: React.FC = () => {
         ))}
 
         {!loading && metas.length === 0 && (
-          <div className="glass-card border-2 border-dashed border-slate-800/80 p-20 text-center">
-            <Target size={40} className="mx-auto text-slate-700 mb-3" />
-            <p className="text-sm font-bold text-slate-500">Nenhuma meta global no banco de dados.</p>
+          <div className="bg-white border-2 border-dashed border-slate-200 rounded-[1.5rem] p-20 text-center">
+            <Target size={40} className="mx-auto text-slate-350 mb-3" />
+            <p className="text-sm font-bold text-slate-400">Nenhuma meta global no banco de dados.</p>
           </div>
         )}
       </div>
@@ -216,40 +216,40 @@ export const MetasGlobaisPage: React.FC = () => {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <form 
             onSubmit={handleSave}
-            className="glass-card max-w-md w-full p-8 space-y-6 animate-in zoom-in-95 duration-200 border border-slate-800/80 text-left bg-[#0F1424]/95"
+            className="bg-white max-w-md w-full p-8 space-y-6 animate-in zoom-in-95 duration-200 border border-slate-200/80 rounded-[2rem] shadow-2xl text-left"
           >
-            <h2 className="text-xl font-black text-white tracking-tight">
+            <h2 className="text-xl font-black text-slate-900 tracking-tight">
               {editingMeta ? `Editar Meta #${editingMeta.id}` : 'Nova Meta Global'}
             </h2>
 
             <div className="space-y-4">
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Título da Meta</label>
+                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Título da Meta</label>
                 <input 
                   type="text" 
                   required
                   value={titulo}
                   onChange={e => setTitulo(e.target.value)}
                   placeholder="Ex: Aceleração Comercial"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Descrição</label>
+                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Descrição</label>
                 <textarea 
                   required
                   rows={3}
                   value={descricao}
                   onChange={e => setDescricao(e.target.value)}
                   placeholder="Descreva as principais conquistas esperadas desta meta..."
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-medium text-slate-200 focus:border-indigo-500 outline-none transition-all resize-none"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-medium text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all resize-none"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Peso (%)</label>
+                  <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Peso (%)</label>
                   <input 
                     type="number" 
                     required
@@ -257,28 +257,28 @@ export const MetasGlobaisPage: React.FC = () => {
                     max={100}
                     value={peso}
                     onChange={e => setPeso(Number(e.target.value))}
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Prazo Final</label>
+                  <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Prazo Final</label>
                   <input 
                     type="date" 
                     required
                     value={prazo}
                     onChange={e => setPrazo(e.target.value)}
-                    className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-800/80">
+            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="px-5 py-2.5 border border-slate-800 text-slate-400 hover:text-slate-200 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
+                className="px-5 py-2.5 border border-slate-200 text-slate-500 hover:bg-slate-50 rounded-xl text-xs font-black uppercase tracking-wider transition-all"
               >
                 Cancelar
               </button>

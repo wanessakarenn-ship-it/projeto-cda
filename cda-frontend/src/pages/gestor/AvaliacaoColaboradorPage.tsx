@@ -46,22 +46,22 @@ export function AvaliacaoGestor() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 text-left mt-10">
-      <div className="glass-card p-8 border border-slate-800/80">
-        <h2 className="text-2xl font-black text-white tracking-tight mb-4">Avaliar Desempenho do Time</h2>
+      <div className="bg-white p-8 border border-slate-200 rounded-[2rem] shadow-sm">
+        <h2 className="text-2xl font-black text-slate-900 tracking-tight mb-4">Avaliar Desempenho do Time</h2>
         
         {loading ? (
-          <div className="flex items-center gap-2 text-slate-400 py-6">
-            <Loader2 size={16} className="animate-spin text-indigo-500" />
+          <div className="flex items-center gap-2 text-slate-500 py-6">
+            <Loader2 size={16} className="animate-spin text-indigo-650" />
             <span className="text-xs font-bold uppercase tracking-wider">Carregando liderados...</span>
           </div>
         ) : (
           <>
             <div className="mb-6">
-              <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">
+              <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">
                 Colaborador
               </label>
               <select 
-                className="w-full rounded-xl border border-slate-800 bg-[#0F1424] px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
                 onChange={(e) => setSelectedColab(e.target.value)}
                 value={selectedColab}
               >
@@ -76,20 +76,20 @@ export function AvaliacaoGestor() {
 
             <div className="space-y-4 mb-6">
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Nota de Entrega (0-10)</label>
+                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Nota de Entrega (0-10)</label>
                 <input 
                   type="number" 
                   min="0" max="10"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
                   onChange={(e) => setNotas({ ...notas, entrega: Number(e.target.value) })}
                 />
               </div>
               <div>
-                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-400 mb-1">Nota de Comportamento (0-10)</label>
+                <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-1">Nota de Comportamento (0-10)</label>
                 <input 
                   type="number" 
                   min="0" max="10"
-                  className="w-full rounded-xl border border-slate-800 bg-slate-900/60 px-4 py-2.5 text-xs font-bold text-slate-200 focus:border-indigo-500 outline-none transition-all"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-bold text-slate-800 focus:border-indigo-600 focus:bg-white outline-none focus:ring-2 focus:ring-indigo-500/10 transition-all"
                   onChange={(e) => setNotas({ ...notas, comportamento: Number(e.target.value) })}
                 />
               </div>
@@ -99,7 +99,7 @@ export function AvaliacaoGestor() {
               onClick={handleSubmit} 
               disabled={!selectedColab}
               className={`w-full py-3.5 rounded-xl font-black uppercase tracking-widest text-xs text-white transition-all shadow-xl flex items-center justify-center gap-2 ${
-                !selectedColab ? 'bg-slate-800 text-slate-500 cursor-not-allowed' : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/10 active:scale-95'
+                !selectedColab ? 'bg-slate-200 text-slate-450 cursor-not-allowed shadow-none' : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-500/10 active:scale-95'
               }`}
             >
               Salvar Avaliação

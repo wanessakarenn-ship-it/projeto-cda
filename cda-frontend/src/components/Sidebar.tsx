@@ -61,7 +61,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
       )}
 
       <aside 
-        className={`fixed inset-y-0 left-0 z-50 md:relative bg-[#0B0F19]/95 text-white transition-all duration-300 ease-in-out flex flex-col border-r border-slate-800/80 backdrop-blur-md ${
+        className={`fixed inset-y-0 left-0 z-50 md:relative bg-white text-slate-850 transition-all duration-300 ease-in-out flex flex-col border-r border-slate-250/50 ${
           isOpen ? 'w-64' : 'w-20'
         } ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
@@ -70,7 +70,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
         {/* Botão de Toggle (Abrir/Fechar) - Apenas Desktop */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="absolute -right-3 top-10 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-1 shadow-lg transition-transform z-50 hidden md:block"
+          className="absolute -right-3 top-10 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-1 shadow-md transition-transform z-50 hidden md:block"
           aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
         >
           {isOpen ? <ChevronLeft size={16} /> : <Menu size={16} />}
@@ -78,12 +78,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
 
         {/* Logo */}
         <div className={`p-8 mb-4 flex items-center ${!isOpen && 'justify-center'}`}>
-          <h1 className={`font-black text-2xl tracking-tighter text-white transition-all duration-300 ${
+          <h1 className={`font-black text-2xl tracking-tighter text-slate-900 transition-all duration-300 ${
             !isOpen ? 'opacity-0 w-0 overflow-hidden' : 'opacity-100'
           }`}>
-            CDA <span className="text-indigo-500">2026</span>
+            CDA <span className="text-indigo-600">2026</span>
           </h1>
-          {!isOpen && <span className="text-indigo-500 font-black text-xl">C</span>}
+          {!isOpen && <span className="text-indigo-600 font-black text-xl">C</span>}
         </div>
 
         {/* Navegação Principal */}
@@ -101,14 +101,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
                 className={({ isActive }) => `
                   flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all group
                   ${isActive 
-                    ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/20' 
-                    : 'text-slate-400 hover:bg-[#131A2C] hover:text-slate-200'
+                    ? 'bg-indigo-50 text-indigo-600' 
+                    : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
                   }
                   ${!isOpen && 'justify-center px-0'}
                 `}
                 title={!isOpen ? item.label : ''}
               >
-                <Icon size={20} strokeWidth={2.5} className="shrink-0" />
+                <Icon size={20} strokeWidth={2.2} className="shrink-0" />
                 <span className={`transition-opacity duration-200 whitespace-nowrap ${
                   !isOpen ? 'hidden' : 'block'
                 }`}>
@@ -120,16 +120,16 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
         </nav>
 
         {/* Botão de Logout */}
-        <div className="p-4 border-t border-slate-800/80">
+        <div className="p-4 border-t border-slate-100">
           <button
             type="button"
             onClick={handleSignOut}
-            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-rose-400 hover:bg-rose-500/10 transition-all ${
+            className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-rose-600 hover:bg-rose-50 transition-all ${
               !isOpen && 'justify-center px-0'
             }`}
             title={!isOpen ? 'Sair do Sistema' : ''}
           >
-            <LogOut size={20} strokeWidth={2.5} className="shrink-0" />
+            <LogOut size={20} strokeWidth={2.2} className="shrink-0" />
             <span className={!isOpen ? 'hidden' : 'block'}>Sair do Sistema</span>
           </button>
         </div>

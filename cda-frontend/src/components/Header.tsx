@@ -39,20 +39,20 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
   );
 
   return (
-    <header className="h-16 bg-[#0B0F19]/80 border-b border-slate-800/80 backdrop-blur-md flex items-center justify-between px-4 md:px-8 shrink-0 relative z-40 text-slate-100">
+    <header className="h-16 bg-white/85 border-b border-slate-200/80 backdrop-blur-md flex items-center justify-between px-4 md:px-8 shrink-0 relative z-40 text-slate-700">
       
       {/* Botão Hambúrguer para Mobile e Nome do App */}
       <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onMenuToggle}
-          className="p-2 -ml-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/50 transition-colors block md:hidden"
+          className="p-2 -ml-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors block md:hidden"
           title="Abrir menu"
           aria-label="Abrir menu"
         >
           <Menu size={20} />
         </button>
-        <h2 className="text-sm md:text-lg font-black text-white tracking-tight">CDA 2026</h2>
+        <h2 className="text-sm md:text-lg font-black text-slate-900 tracking-tight">CDA 2026</h2>
       </div>
 
       {/* Navegação (Oculta no celular, visível de md para cima) */}
@@ -72,8 +72,8 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
                 aria-current={isActive ? 'page' : undefined}
                 className={`text-[11px] font-black uppercase tracking-wider h-full border-b-2 transition-all ${
                   isActive
-                    ? 'border-indigo-500 text-white'
-                    : 'border-transparent text-slate-400 hover:text-slate-200'
+                    ? 'border-indigo-600 text-slate-900'
+                    : 'border-transparent text-slate-400 hover:text-slate-800'
                 }`}
               >
                 {label}
@@ -85,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
 
       {/* Ações + Perfil */}
       <div className="flex items-center gap-6">
-        <div className="flex items-center gap-5 text-slate-400">
+        <div className="flex items-center gap-5 text-slate-500">
           <button
             type="button"
             title="Buscar"
@@ -118,10 +118,10 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
         {/* Perfil */}
         <button
           type="button"
-          className="flex items-center gap-3 pl-6 border-l border-slate-800 hover:opacity-80 transition-opacity"
+          className="flex items-center gap-3 pl-6 border-l border-slate-200 hover:opacity-85 transition-opacity"
         >
           <div className="text-right hidden sm:block">
-            <p className="text-xs font-bold text-slate-200 leading-none">
+            <p className="text-xs font-bold text-slate-800 leading-none">
               {user?.nome ?? 'Usuário'}
             </p>
             <p className="text-[10px] text-slate-500 font-medium uppercase mt-1">
@@ -129,7 +129,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
             </p>
           </div>
 
-          <div className="w-8 h-8 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-xs font-black border border-indigo-500/20 shadow-sm">
+          <div className="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-black border border-indigo-200/50 shadow-sm">
             {getInitials(user?.nome)}
           </div>
         </button>

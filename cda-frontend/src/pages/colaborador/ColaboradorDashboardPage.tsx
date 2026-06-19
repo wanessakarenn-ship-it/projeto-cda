@@ -66,26 +66,26 @@ const ColaboradorDashboardPage: React.FC = () => {
       <main className="col-span-12 lg:col-span-8 space-y-8">
         <header className="flex items-center justify-between">
           <div>
-            <h2 className="text-3xl font-black text-white tracking-tight">
+            <h2 className="text-3xl font-black text-slate-900 tracking-tight">
               Meu Desempenho
             </h2>
-            <p className="text-sm text-slate-400 font-medium mt-1">
+            <p className="text-sm text-slate-500 font-medium mt-1">
               Ciclo {avaliacao.ciclo} • Status: {avaliacao.status}
             </p>
           </div>
 
           <div
-            className="px-4 py-2 rounded-xl text-xs font-black uppercase border bg-indigo-500/10 border-indigo-500/25 text-indigo-400 shadow-xl shadow-indigo-500/5"
+            className="px-4 py-2 rounded-xl text-xs font-black uppercase border bg-indigo-50 border-indigo-200/50 text-indigo-600 shadow-sm"
           >
             Score Final {performance.scoreFinal}%
           </div>
         </header>
 
         {/* Seção de Barras de Progresso */}
-        <section className="glass-card border border-slate-800/80 p-8 space-y-8">
+        <section className="glass-card border border-slate-200/80 p-8 space-y-8 shadow-sm">
           <div className="space-y-1">
-            <h3 className="text-sm font-black text-slate-200 uppercase tracking-wider">Progresso dos Indicadores</h3>
-            <p className="text-xs text-slate-500 font-bold uppercase">Acompanhamento real em relação às metas do ciclo.</p>
+            <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider">Progresso dos Indicadores</h3>
+            <p className="text-xs text-slate-400 font-bold uppercase">Acompanhamento real em relação às metas do ciclo.</p>
           </div>
 
           <div className="space-y-8">
@@ -113,12 +113,12 @@ const ColaboradorDashboardPage: React.FC = () => {
         <section
           className={`rounded-[2rem] p-6 border transition-all ${
             carreira.isElegivel
-              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400 shadow-lg shadow-emerald-500/5'
-              : 'bg-amber-500/10 border-amber-500/20 text-amber-400 shadow-lg shadow-amber-500/5'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800 shadow-sm'
+              : 'bg-amber-50 border-amber-200 text-amber-800 shadow-sm'
           }`}
         >
           <div className="flex items-center gap-3">
-            {carreira.isElegivel ? <ShieldCheck size={20} /> : <TrendingUp size={20} />}
+            {carreira.isElegivel ? <ShieldCheck size={20} className="text-emerald-600" /> : <TrendingUp size={20} className="text-amber-600" />}
             <p className="text-sm font-black uppercase tracking-wider">Status de Carreira</p>
           </div>
           <p className="text-sm mt-2 leading-relaxed font-medium">
