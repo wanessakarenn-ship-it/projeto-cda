@@ -13,13 +13,9 @@ export class UsuarioController {
   me = async (req: AuthRequest, res: Response) => {
     try {
       // O middleware já validou o token e injetou o user no req
-      const uid = req.user?.firebase_uid;
-
-      if (!uid) {
-        return res.status(401).json({ erro: 'UID_NAO_ENCONTRADO_NO_TOKEN' });
-      }
-
-      const usuario = await usuarioService.obterPorFirebaseUid(uid);
+      const id = req.user?.id;
+      if (!id) return res.status(401).json({ erro: 'NAO_AUTENTICADO' });
+      const usuario = await usuarioService.obterPorId(id);
 
       if (!usuario) {
         return res.status(404).json({ erro: 'USUARIO_NAO_ENCONTRADO_NO_BANCO' });
@@ -34,7 +30,7 @@ export class UsuarioController {
         firebase_uid: usuario.firebase_uid,
         nome: usuario.nome,
         email: usuario.email,
-        perfil: usuario.perfil_nome || usuario.perfil // Fallback caso o join varie
+        perfil: req.user?.perfil // Fallback caso o join varie
       });
       
     } catch (error) {

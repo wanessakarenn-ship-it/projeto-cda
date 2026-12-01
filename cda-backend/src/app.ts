@@ -1,6 +1,8 @@
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import { authMiddleware } from './middlewares/authMiddleware';
+import { roleMiddleware } from './middlewares/roleMiddleware';
 
 // Importação das Rotas
 import healthRoutes from './routes/health';
@@ -32,18 +34,11 @@ app.use(
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
       
-      const allowedOrigins = [
-        'http://localhost:3000',
-        'http://localhost:5173',
-        'http://localhost:4173',
-        'https://projeto-cda-8e36.vercel.app'
-      ];
-      
-      const isAllowed = allowedOrigins.includes(origin) || 
-                        origin.endsWith('.vercel.app') || 
-                        /https:\/\/projeto-cda.*\.vercel\.app/.test(origin);
-      
-      if (isAllowed) {
+      const allowedOrigins = new Set((process.env.CORS_ALLOWED_ORIGINS || '').split(',').map(value => value.trim()).filter(Boolean));
+      if (process.env.NODE_ENV !== 'production') {
+        for (const local of ['http://localhost:3000', 'http://localhost:5173', 'http://localhost:4173']) allowedOrigins.add(local);
+      }
+      if (allowedOrigins.has(origin)) {
         callback(null, true);
       } else {
         callback(new Error('Not allowed by CORS'));
@@ -55,7 +50,8 @@ app.use(
   })
 );
 
-app.use(express.json());
+app.disable('x-powered-by');
+app.use(express.json({ limit: '256kb' }));
 
 // ====================
 // Definição das Rotas (Prefixadas com /api)
@@ -63,18 +59,19 @@ app.use(express.json());
 
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api', authMiddleware);
 app.use('/api/usuarios', usuarioRoutes); // Centraliza login (/me) e gestão
-app.use('/api/ciclos-colaborador', cicloColaboradorRoutes);
-app.use('/api/ciclos-desempenho', cicloDesempenhoRoutes);
-app.use('/api/colaboradores', colaboradorRoutes);
-app.use('/api/competencias', competenciaRoutes);
-app.use('/api/metas', metaRoutes);
-app.use('/api/plano-carreiras', planoCarreiraRoutes);
-app.use('/api/cargos', cargoRoutes);
-app.use('/api/avaliacoes', avaliacaoRoutes);
-app.use('/api/pontuacoes', pontuacaoRoutes);
-app.use('/api/nine-box', nineBoxRoutes);
-app.use('/api/gestores', gestorRoutes);
+app.use('/api/ciclos-colaborador', roleMiddleware(['ADMIN']), cicloColaboradorRoutes);
+app.use('/api/ciclos-desempenho', roleMiddleware(['ADMIN']), cicloDesempenhoRoutes);
+app.use('/api/colaboradores', roleMiddleware(['ADMIN']), colaboradorRoutes);
+app.use('/api/competencias', roleMiddleware(['ADMIN']), competenciaRoutes);
+app.use('/api/metas', roleMiddleware(['ADMIN']), metaRoutes);
+app.use('/api/plano-carreiras', roleMiddleware(['ADMIN']), planoCarreiraRoutes);
+app.use('/api/cargos', roleMiddleware(['ADMIN']), cargoRoutes);
+app.use('/api/avaliacoes', roleMiddleware(['ADMIN']), avaliacaoRoutes);
+app.use('/api/pontuacoes', roleMiddleware(['ADMIN']), pontuacaoRoutes);
+app.use('/api/nine-box', roleMiddleware(['ADMIN']), nineBoxRoutes);
+app.use('/api/gestores', roleMiddleware(['ADMIN']), gestorRoutes);
 
 // ====================
 // Tratamento de Erros e 404

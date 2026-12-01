@@ -66,7 +66,7 @@ O projeto foi totalmente refatorado para adotar uma identidade clara, moderna e 
 5. Envie a modelagem de tabelas para o Supabase e gere os dados de testes:
    ```bash
    npm run prisma:push
-   npm run prisma:seed
+    # Seed opcional: somente em banco descartável, conforme seção de segurança
    ```
 6. Inicie a API de desenvolvimento:
    ```bash
@@ -103,17 +103,13 @@ O projeto foi totalmente refatorado para adotar uma identidade clara, moderna e 
 
 ---
 
-## 🔑 Contas de Teste Pré-Configuradas (Seed)
+## Contas de demonstração e segurança
 
-O banco de dados vem pré-populado com as seguintes credenciais padrão (Senha para todos: **`cda123`**):
+O seed é destrutivo e deve ser usado exclusivamente em banco descartável de desenvolvimento. Configure NODE_ENV=development, CDA_ALLOW_DESTRUCTIVE_SEED=YES_RESET_DISPOSABLE_DATABASE e uma CDA_SEED_PASSWORD exclusiva. Nunca execute o seed em homologação ou produção.
 
-| Nível de Acesso | E-mail | Senha | Ações Permitidas |
-| :--- | :--- | :--- | :--- |
-| **Administrador** | `admin@cda.com` | `cda123` | Gerenciar ciclos de desempenho, configurar quadrantes do Nine Box, cadastrar competências corporativas e gerenciar usuários. |
-| **Gestor** | `gestor@cda.com` | `cda123` | Visualizar matriz Nine Box da equipe, calcular métricas de competências, avaliar liderados e exportar relatórios CSV. |
-| **Colaborador** | `colaborador@cda.com` | `cda123` | Responder autoavaliação, acompanhar metas individuais de meritocracia e receber feedbacks. |
+Configure JWT_SECRET aleatório de pelo menos 32 bytes e CORS_ALLOWED_ORIGINS com origens exatas. Tokens anteriores à revisão de autenticação precisam ser renovados.
 
----
+Consulte [o plano de evolução e critérios de homologação](docs/platform-foundation.md).
 
 ## 🔒 Boas Práticas de Segurança
 - **Arquivos `.env`** locais estão listados no `.gitignore` e **nunca** devem ser commitados no histórico do Git.

@@ -4,7 +4,11 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  const senhaPadrao = 'cda123';
+  if (process.env.NODE_ENV !== 'development' || process.env.CDA_ALLOW_DESTRUCTIVE_SEED !== 'YES_RESET_DISPOSABLE_DATABASE') {
+    throw new Error('Seed bloqueado: permitido somente em banco descartável de desenvolvimento com autorização explícita.');
+  }
+  const senhaPadrao = process.env.CDA_SEED_PASSWORD;
+  if (!senhaPadrao || senhaPadrao.length < 12 || Buffer.byteLength(senhaPadrao) > 72) throw new Error('Configure CDA_SEED_PASSWORD (12 a 72 bytes).');
   console.log('🌱 Iniciando seed no Supabase (Ambiente 2026)...');
 
   try {
