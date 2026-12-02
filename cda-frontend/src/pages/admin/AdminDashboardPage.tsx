@@ -27,23 +27,30 @@ export const AdminDashboardPage: React.FC = () => {
   const navigate = useNavigate();
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   // 1. Busca de dados reais da API
   useEffect(() => {
+    let active = true;
     const fetchDashboardData = async () => {
+      setLoading(true);
+      setError(false);
+      setStats(null);
       try {
         // Você pode criar uma rota específica no Node.js para esses totais
         const { data } = await api.get<DashboardStats>('/admin/stats');
-        setStats(data);
+        if (active) setStats(data);
       } catch (error) {
-        console.error("Erro ao carregar estatísticas do dashboard:", error);
+        if (active) setError(true);
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
     fetchDashboardData();
-  }, []);
+    return () => { active = false; };
+  }, [attempt]);
 
   if (loading) {
     return (
@@ -71,36 +78,40 @@ export const AdminDashboardPage: React.FC = () => {
         </p>
       </header>
 
+      {error && (
+        <div role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          Não foi possível consultar os indicadores. Os valores indisponíveis não representam zero.
+          <button type="button" onClick={() => setAttempt(value => value + 1)} className="ml-3 underline font-semibold">Tentar novamente</button>
+        </div>
+      )}
       {/* KPIs de Ecossistema - Usando dados reais */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
         <SummaryCard
-          value={stats?.totalCiclos || 0}
+          value={stats?.totalCiclos ?? "—"}
           label="Ciclos de Gestão"
           subtitle="Janelas de Avaliação"
           icon={<CalendarCheck size={22} />}
         />
 
         <SummaryCard
-          value={stats?.totalCompetencias || 0}
+          value={stats?.totalCompetencias ?? "—"}
           label="Matriz de Competências"
           subtitle="Dicionário Ativo"
           icon={<SlidersHorizontal size={22} />}
         />
 
         <SummaryCard
-          value={stats?.totalColaboradores || 0}
+          value={stats?.totalColaboradores ?? "—"}
           label="Colaboradores"
           subtitle="Base total ativa"
           icon={<Users size={22} />}
-          isPositive
         />
 
         <SummaryCard
-          value={stats?.integridadeDados || "0%"}
-          label="Integridade de Dados"
-          subtitle="Sincronização via CSV"
+          value={stats?.integridadeDados ?? "—"}
+          label="Vínculos de acesso"
+          subtitle="Colaboradores ativos com usuário"
           icon={<UploadCloud size={22} />}
-          isPositive
         />
       </div>
 

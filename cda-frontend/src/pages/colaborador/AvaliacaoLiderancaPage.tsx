@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { api } from '../../services/Api'; // Importação corrigida com chaves
 
 export function AvaliacaoLideranca() {
@@ -8,9 +8,13 @@ export function AvaliacaoLideranca() {
     comentario: "" 
   });
   const [enviando, setEnviando] = useState(false);
+  const [ciclos, setCiclos] = useState<Array<{id:number;nome:string}>>([]);
+  const [ciclo, setCiclo] = useState('');
+  useEffect(() => { api.get('/performance/ciclos-ativos').then(r=>setCiclos(r.data)).catch(()=>setCiclos([])); }, []);
 
   const enviarFeedback = async () => {
     // Validação básica
+    if (!ciclo) return alert('Selecione um ciclo ativo');
     if (feedback.suporte === 0 || feedback.clareza === 0) {
       return alert("Por favor, preencha as notas antes de enviar.");
     }
@@ -23,7 +27,7 @@ export function AvaliacaoLideranca() {
           clareza: feedback.clareza
         },
         comentario: feedback.comentario,
-        cicloId: 1 // No futuro, isso pode vir de um contexto de Ciclo Ativo
+        cicloId: Number(ciclo)
       });
 
       alert("Feedback ao gestor enviado com sucesso!");
@@ -45,7 +49,7 @@ export function AvaliacaoLideranca() {
           Sua avaliação é fundamental para o desenvolvimento dos nossos gestores e da cultura da empresa.
         </p>
 
-        <div className="space-y-6">
+        <div className="space-y-6"><label className="block text-sm font-semibold mb-4">Ciclo ativo<select className="block w-full border rounded-lg p-2 mt-1" value={ciclo} onChange={e=>setCiclo(e.target.value)}><option value="">Selecione um ciclo</option>{ciclos.map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}</select></label>
           {/* Avaliação de Suporte */}
           <div>
             <label className="block text-[10px] font-black uppercase tracking-wider text-slate-500 mb-3">

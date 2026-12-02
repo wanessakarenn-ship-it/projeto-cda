@@ -1,139 +1,30 @@
 import React from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { Search, Settings, MessageSquare, Menu } from 'lucide-react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Menu } from 'lucide-react';
+import { useLocation } from 'react-router-dom';
+import { getVisibleNavItems } from '../config/navigation';
 
-interface NavTab {
-  label: string;
-  path: string;
-  roles?: Array<'ADMIN' | 'GESTOR' | 'COLABORADOR'>;
-}
-
-const NAV_TABS: NavTab[] = [
-  { label: 'Minhas avaliações', path: '/' },
-  { label: 'Minha equipe', path: '/gestao', roles: ['GESTOR', 'ADMIN'] },
-  { label: 'Relatórios', path: '/gestao/relatorios', roles: ['GESTOR', 'ADMIN'] },
-  { label: 'Administração', path: '/admin', roles: ['ADMIN'] },
-];
-
-interface HeaderProps {
-  onMenuToggle?: () => void;
-}
+interface HeaderProps { onMenuToggle?: () => void; }
 
 export const Header: React.FC<HeaderProps> = ({ onMenuToggle }) => {
   const { user } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const getInitials = (name?: string) =>
-    name
-      ?.trim()
-      .split(/\s+/)
-      .map((n) => n[0])
-      .join('')
-      .toUpperCase()
-      .slice(0, 2) ?? '??';
-
-  const visibleTabs = NAV_TABS.filter(
-    (tab) => !tab.roles || tab.roles.includes(user?.perfil ?? 'COLABORADOR')
-  );
-
-  return (
-    <header className="h-16 bg-white/85 border-b border-slate-200/80 backdrop-blur-md flex items-center justify-between px-4 md:px-8 shrink-0 relative z-40 text-slate-700">
-      
-      {/* Botão Hambúrguer para Mobile e Nome do App */}
-      <div className="flex items-center gap-3">
-        <button
-          type="button"
-          onClick={onMenuToggle}
-          className="p-2 -ml-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors block md:hidden"
-          title="Abrir menu"
-          aria-label="Abrir menu"
-        >
-          <Menu size={20} />
-        </button>
-        <h2 className="text-sm md:text-lg font-black text-slate-900 tracking-tight">CDA 2026</h2>
+  const { pathname } = useLocation();
+  const section = getVisibleNavItems(user?.perfil)
+    .filter(item => pathname === item.path || (item.path !== '/' && pathname.startsWith(item.path + '/')))
+    .sort((a,b) => b.path.length - a.path.length)[0];
+  const initials = (user?.nome || 'Usuário').trim().split(/\s+/).map(n => n[0]).join('').slice(0,2).toUpperCase();
+  return <header className="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 md:px-6 shrink-0 z-40">
+    <div className="flex items-center gap-3 min-w-0">
+      <button type="button" onClick={onMenuToggle} aria-label="Abrir menu" className="p-2 rounded-lg md:hidden"><Menu size={20}/></button>
+      <div className="min-w-0">
+        <p className="text-xs text-slate-500">CDA · People & Performance</p>
+        <h2 className="text-sm font-semibold text-slate-900 truncate">{section?.label || 'Espaço de trabalho'}</h2>
       </div>
-
-      {/* Navegação (Oculta no celular, visível de md para cima) */}
-      <nav className="hidden md:flex items-center gap-8 h-full">
-        <div className="flex gap-6 h-full">
-          {visibleTabs.map(({ label, path }) => {
-            const isActive =
-              path === '/'
-                ? location.pathname === '/'
-                : location.pathname.startsWith(path);
-
-            return (
-              <button
-                key={label}
-                type="button"
-                onClick={() => navigate(path)}
-                aria-current={isActive ? 'page' : undefined}
-                className={`text-[11px] font-black uppercase tracking-wider h-full border-b-2 transition-all ${
-                  isActive
-                    ? 'border-indigo-600 text-slate-900'
-                    : 'border-transparent text-slate-400 hover:text-slate-800'
-                }`}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* Ações + Perfil */}
-      <div className="flex items-center gap-6">
-        <div className="flex items-center gap-5 text-slate-500">
-          <button
-            type="button"
-            title="Buscar"
-            aria-label="Buscar"
-            className="hover:text-indigo-600 transition-colors"
-          >
-            <Search size={18} />
-          </button>
-
-          <button
-            type="button"
-            title="Configurações"
-            aria-label="Configurações"
-            className="hover:text-indigo-600 transition-colors"
-          >
-            <Settings size={18} />
-          </button>
-
-          <button
-            type="button"
-            title="Notificações"
-            aria-label="Notificações"
-            className="hover:text-indigo-600 transition-colors relative"
-          >
-            <MessageSquare size={18} />
-            <span className="absolute -top-1 -right-1 w-2 h-2 bg-rose-500 rounded-full border-2 border-white" />
-          </button>
-        </div>
-
-        {/* Perfil */}
-        <button
-          type="button"
-          className="flex items-center gap-3 pl-6 border-l border-slate-200 hover:opacity-85 transition-opacity"
-        >
-          <div className="text-right hidden sm:block">
-            <p className="text-xs font-bold text-slate-800 leading-none">
-              {user?.nome ?? 'Usuário'}
-            </p>
-            <p className="text-[10px] text-slate-500 font-medium uppercase mt-1">
-              {user?.perfil ?? 'COLABORADOR'}
-            </p>
-          </div>
-
-          <div className="w-8 h-8 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center text-xs font-black border border-indigo-200/50 shadow-sm">
-            {getInitials(user?.nome)}
-          </div>
-        </button>
-      </div>
-    </header>
-  );
+    </div>
+    <div className="flex items-center gap-3 shrink-0">
+      <span className="hidden lg:inline text-xs border border-slate-200 rounded-full px-3 py-1 text-slate-600">Ambiente demonstrativo</span>
+      <div className="text-right hidden sm:block"><p className="text-sm font-semibold">{user?.nome || 'Usuário'}</p><p className="text-xs text-slate-500">{user?.perfil}</p></div>
+      <div className="w-9 h-9 rounded-full bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-bold">{initials}</div>
+    </div>
+  </header>;
 };

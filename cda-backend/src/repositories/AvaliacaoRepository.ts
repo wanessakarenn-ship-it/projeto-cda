@@ -70,7 +70,7 @@ class AvaliacaoRepository {
     let index = 1;
 
     for (const [key, value] of Object.entries(patch)) {
-      if (value !== undefined) {
+      if (value !== undefined && ['ciclo_colaborador_id','avaliador_id','tipo','status','pontuacao_merito','data_envio','comentario'].includes(key)) {
         fields.push(`${key} = $${index}`);
         values.push(value);
         index++;

@@ -61,8 +61,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
       )}
 
       <aside 
-        className={`fixed inset-y-0 left-0 z-50 md:relative bg-white text-slate-850 transition-all duration-300 ease-in-out flex flex-col border-r border-slate-250/50 ${
-          isOpen ? 'w-64' : 'w-20'
+        className={`fixed inset-y-0 left-0 z-50 md:relative bg-white text-slate-800 transition-all duration-300 ease-in-out flex flex-col border-r border-slate-200 ${
+          isOpen ? 'w-56' : 'w-20'
         } ${
           mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
         }`}
@@ -77,7 +77,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
         </button>
 
         {/* Logo */}
-        <div className={`p-8 mb-4 flex items-center ${!isOpen && 'justify-center'}`}>
+        <div className={`p-5 mb-3 flex items-center ${!isOpen && 'justify-center'}`}>
           <h1 className={`font-black text-2xl tracking-tighter text-slate-900 transition-all duration-300 ${
             !isOpen ? 'opacity-0 w-0 overflow-hidden' : 'opacity-100'
           }`}>
@@ -87,7 +87,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
         </div>
 
         {/* Navegação Principal */}
-        <nav className="flex-1 px-4 space-y-2">
+        <nav className="flex-1 px-3 space-y-1 overflow-y-auto">
           {menuItems.map((item) => {
             const Icon = iconMap[item.icon] || Home;
             
@@ -95,11 +95,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen = false, onClose })
               <NavLink
                 key={item.path}
                 to={item.path}
+                end={item.path === '/'}
                 onClick={() => {
                   if (onClose) onClose();
                 }}
                 className={({ isActive }) => `
-                  flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all group
+                  flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold transition-all group
                   ${isActive 
                     ? 'bg-indigo-50 text-indigo-600' 
                     : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'

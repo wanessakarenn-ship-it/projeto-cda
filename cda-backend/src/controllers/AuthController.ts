@@ -3,72 +3,28 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { pool } from '../config/db';
 
-interface JwtPayload {
-  id: number;
-  nome: string;
-  perfil: 'ADMIN' | 'GESTOR' | 'COLABORADOR';
-}
-
 export class AuthController {
   static async login(req: Request, res: Response) {
-    const { email, senha } = req.body;
-
-    if (!email || !senha) {
+    const { email, senha } = req.body || {};
+    if (typeof email !== 'string' || typeof senha !== 'string' || !email.trim() || !senha || email.length > 254 || Buffer.byteLength(senha) > 72) {
       return res.status(400).json({ message: 'DADOS_INVALIDOS' });
     }
-
+    const secret = process.env.JWT_SECRET;
+    if (!secret || Buffer.byteLength(secret) < 32) return res.status(503).json({ erro: 'AUTH_INDISPONIVEL' });
     try {
       const { rows } = await pool.query(
-        `
-        SELECT 
-          u.id,
-          u.nome,
-          u.senha,
-          p.nome AS perfil
-        FROM usuario u
-        JOIN perfil p ON p.id = u.perfil_id
-        WHERE u.email = $1
-        `,
-        [email]
+        'SELECT u.id, u.nome, u.email, u.senha, p.nome AS perfil FROM usuario u JOIN perfil p ON p.id = u.perfil_id WHERE u.email = $1',
+        [email.trim()]
       );
-
-      const usuario = rows[0];
-
-      if (!usuario) {
-        return res.status(401).json({ message: 'USUARIO_NAO_ENCONTRADO' });
+      const user = rows[0];
+      if (!user || !['ADMIN', 'GESTOR', 'COLABORADOR'].includes(user.perfil) || !(await bcrypt.compare(senha, user.senha))) {
+        return res.status(401).json({ message: 'CREDENCIAIS_INVALIDAS' });
       }
-
-      const senhaValida = await bcrypt.compare(senha, usuario.senha);
-
-      if (!senhaValida) {
-        return res.status(401).json({ message: 'SENHA_INVALIDA' });
-      }
-
-      const payload: JwtPayload = {
-        id: usuario.id,
-        nome: usuario.nome,
-        perfil: usuario.perfil,
-      };
-
-      // CORREÇÃO DO ERRO DE TIPAGEM:
-      // 1. Forçamos o JWT_SECRET como jwt.Secret (pois process.env pode ser undefined)
-      // 2. Forçamos o expiresIn para o tipo específico esperado pelas opções
-      const token = jwt.sign(
-        payload, 
-        (process.env.JWT_SECRET as jwt.Secret), 
-        {
-          expiresIn: (process.env.JWT_EXPIRES_IN as jwt.SignOptions['expiresIn']) || '1d',
-        }
-      );
-
-      return res.json({
-        token,
-        usuario: payload,
-      });
-
-    } catch (error: any) {
-      console.error('Erro no processo de login:', error);
-      return res.status(500).json({ erro: error.message || 'Erro interno no servidor' });
+      const usuario = { id: Number(user.id), nome: user.nome, email: user.email, perfil: user.perfil };
+      const token = jwt.sign(usuario, secret, { algorithm: 'HS256', issuer: 'cda', audience: 'cda-api', expiresIn: '8h' });
+      return res.json({ token, usuario });
+    } catch {
+      return res.status(500).json({ erro: 'ERRO_INTERNO_DO_SERVIDOR' });
     }
   }
 }

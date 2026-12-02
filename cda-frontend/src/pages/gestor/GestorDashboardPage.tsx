@@ -1,151 +1,51 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
 import { SummaryCard } from '../../components/SummaryCard';
-import { EvaluatorCard } from '../../components/EvaluatorCard';
-import { CompetenciaRow } from '../../components/CompetenciaRow';
-import { Users, BarChart3, Target, AlertCircle } from 'lucide-react';
+import { api } from '../../services/Api';
+import { Users, BarChart3, Target, Grid3X3 } from 'lucide-react';
+
+type Person = {id:number;nome:string};
+type Matrix = {id:number;ciclo_id:number;colaboradorNome:string;score_final_merito:string|number;score_competencias:string|number;posicao_y_desempenho:string;posicao_x_potencial:string};
 
 export const GestorDashboardPage: React.FC = () => {
   const { user } = useAuth();
-
-  // 🔹 TODO: Substituir por useQuery('/gestao/dashboard-summary')
-  const resumoEquipe = {
-    colaboradores: 8,
-    mediaMerito: 78.5,
-    mediaPotencial: 72.1,
-    alertas: 2,
+  const [people,setPeople] = useState<Person[]>([]);
+  const [matrix,setMatrix] = useState<Matrix[]>([]);
+  const [cycle,setCycle] = useState('');
+  const [state,setState] = useState<'loading'|'ready'|'error'>('loading');
+  const [retry,setRetry] = useState(0);
+  useEffect(() => {
+    let active=true;
+    setState('loading');
+    Promise.all([api.get<Person[]>('/usuarios/liderados'),api.get<Matrix[]>('/nine-box')])
+      .then(([p,m])=>{if(active){setPeople(p.data);setMatrix(m.data);setCycle(String(Math.max(0,...m.data.map(x=>x.ciclo_id))||''));setState('ready');}})
+      .catch(()=>{if(active){setPeople([]);setMatrix([]);setState('error');}});
+    return ()=>{active=false;};
+  },[retry]);
+  const cycles=Array.from(new Set(matrix.map(x=>x.ciclo_id))).sort((a,b)=>b-a);
+  const selected=matrix.filter(x=>String(x.ciclo_id)===cycle);
+  const mean=(key:'score_final_merito'|'score_competencias')=>{
+    const values=selected.map(x=>Number(x[key])).filter(x=>Number.isFinite(x)&&x>=0&&x<=10);
+    return values.length ? (values.reduce((a,b)=>a+b,0)/values.length*10).toFixed(1)+'%' : '—';
   };
-
-  const avaliadores = [
-    {
-      name: 'Carlos Mendes',
-      avatar: 'https://ui-avatars.com/api/?name=Carlos+Mendes&background=6366F1&color=fff',
-      percentage: '60%',
-      status: 'Realizado',
-      isMain: true,
-    },
-    {
-      name: 'Marina Lopes',
-      avatar: 'https://ui-avatars.com/api/?name=Marina+Lopes&background=F59E0B&color=fff',
-      percentage: '40%',
-      status: 'Pendente',
-    },
-  ];
-
-  const competenciasEquipe = [
-    { label: 'Comunicação', weight: 'Alta', score: 76, target: 80, level: 3 },
-    { label: 'Entrega de Resultados', weight: 'Crítica', score: 64, target: 75, level: 2 },
-    { label: 'Trabalho em Equipe', weight: 'Média', score: 82, target: 70, level: 4 },
-  ];
-
-  return (
-    <div className="max-w-7xl mx-auto space-y-8 animate-in fade-in duration-500 text-left">
-      {/* Cabeçalho Contextual */}
-      <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight">
-            Dashboard de Gestão
-          </h1>
-          <p className="text-sm text-slate-500 font-medium mt-1">
-            Gestor: <span className="font-bold text-slate-800">{user?.nome}</span> • Acompanhamento de Performance 2026
-          </p>
-        </div>
-        <div className="flex gap-2">
-           <div className="px-3 py-1 bg-indigo-50 text-indigo-600 rounded-lg text-[10px] font-black uppercase tracking-wider border border-indigo-200/50">
-             Ciclo: 1T2026
-           </div>
-        </div>
-      </header>
-
-      {/* Cards de Métricas Agregadas */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <SummaryCard
-          label="Equipe Direta"
-          value={resumoEquipe.colaboradores}
-          icon={<Users size={18} className="text-slate-500" />}
-        />
-        <SummaryCard
-          label="Média de Mérito"
-          value={`${resumoEquipe.mediaMerito}%`}
-          isPositive={resumoEquipe.mediaMerito >= 75}
-          icon={<BarChart3 size={18} className="text-emerald-600" />}
-        />
-        <SummaryCard
-          label="Potencial Médio"
-          value={`${resumoEquipe.mediaPotencial}%`}
-          icon={<Target size={18} className="text-indigo-600" />}
-        />
-        <SummaryCard
-          label="Alertas Críticos"
-          value={resumoEquipe.alertas}
-          isPositive={resumoEquipe.alertas === 0}
-          icon={<AlertCircle size={18} className={resumoEquipe.alertas > 0 ? "text-rose-600" : "text-emerald-600"} />}
-        />
+  return <div className="max-w-7xl mx-auto space-y-6">
+    <header className="flex flex-wrap items-end justify-between gap-4">
+      <div><p className="text-xs uppercase tracking-widest text-indigo-700 font-semibold">Gestão de pessoas</p><h1 className="text-3xl font-bold text-slate-900">Visão geral da equipe</h1><p className="text-sm text-slate-600 mt-1">{user?.nome} · Dados registrados no CDA</p></div>
+      <label className="text-sm">Ciclo com resultados<select className="block border border-slate-300 rounded-lg p-2 mt-1 bg-white" value={cycle} onChange={e=>setCycle(e.target.value)}><option value="">Sem ciclo selecionado</option>{cycles.map(id=><option key={id} value={id}>Ciclo #{id}</option>)}</select></label>
+    </header>
+    {state==='loading'?<p role="status">Consultando indicadores...</p>:state==='error'?<div role="alert" className="p-4 rounded-lg bg-amber-50">Indicadores indisponíveis. <button className="underline" onClick={()=>setRetry(x=>x+1)}>Tentar novamente</button></div>:<>
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <SummaryCard label="Pessoas no escopo" value={people.length} icon={<Users size={20}/>}/>
+        <SummaryCard label="Mérito médio" value={mean('score_final_merito')} icon={<BarChart3 size={20}/>}/>
+        <SummaryCard label="Competências médias" value={mean('score_competencias')} icon={<Target size={20}/>}/>
+        <SummaryCard label="Posicionamentos no ciclo" value={selected.length} icon={<Grid3X3 size={20}/>}/>
       </section>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Status dos Avaliadores (Filtro de Processo) */}
-        <section className="glass-card p-8 space-y-6 border border-slate-200/80 flex flex-col shadow-sm">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">
-              Progresso do Ciclo
-            </h2>
-            <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200/50">Avaliadores</span>
-          </div>
-
-          <div className="space-y-4 flex-1">
-            {avaliadores.map((item, index) => (
-              <EvaluatorCard
-                key={index}
-                name={item.name}
-                avatar={item.avatar}
-                percentage={item.percentage}
-                status={item.status as any}
-                isMain={item.isMain}
-              />
-            ))}
-          </div>
-          
-          <button className="w-full py-3 text-xs font-black uppercase tracking-widest text-slate-500 hover:text-indigo-600 border-t border-slate-100 hover:bg-slate-50 mt-4 transition-colors">
-            Cobrar Pendências
-          </button>
-        </section>
-
-        {/* Heatmap de Competências da Equipe */}
-        <section className="lg:col-span-2 glass-card overflow-hidden border border-slate-200/80 flex flex-col shadow-sm">
-          <div className="px-8 py-6 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
-            <h2 className="text-xs font-black text-slate-500 uppercase tracking-[0.2em]">
-              Gap de Competências (Média Equipe)
-            </h2>
-            <div className="flex gap-1">
-               <div className="w-2 h-2 rounded-full bg-rose-500" title="Abaixo da Meta" />
-               <div className="w-2 h-2 rounded-full bg-emerald-500" title="Na Meta" />
-            </div>
-          </div>
-
-          <div className="divide-y divide-slate-100">
-            {competenciasEquipe.map((comp) => (
-              <div key={comp.label} className="hover:bg-slate-50/20 transition-colors">
-                <CompetenciaRow
-                  label={comp.label}
-                  weight={comp.weight}
-                  score={comp.score}
-                  target={comp.target}
-                  level={comp.level}
-                />
-              </div>
-            ))}
-          </div>
-          
-          <div className="p-6 bg-slate-50/30 border-t border-slate-100">
-             <p className="text-[10px] text-slate-400 leading-relaxed italic">
-               * Os valores acima representam a média aritmética de todos os liderados diretos no ciclo atual.
-             </p>
-          </div>
-        </section>
-      </div>
-    </div>
-  );
+      <section className="bg-white border border-slate-200 rounded-xl p-5">
+        <div className="flex justify-between items-center gap-3 mb-4"><h2 className="font-semibold">Resultados registrados</h2><Link to="/gestao/nine-box" className="text-sm text-indigo-700 underline">Abrir matriz</Link></div>
+        {selected.length===0?<p className="text-sm text-slate-500">Nenhum resultado registrado para o ciclo selecionado.</p>:<div className="overflow-x-auto"><table className="w-full text-sm text-left"><thead className="text-slate-500"><tr><th className="p-2">Pessoa</th><th className="p-2">Mérito (0–10)</th><th className="p-2">Desempenho</th><th className="p-2">Potencial</th></tr></thead><tbody>{selected.map(x=><tr key={x.id} className="border-t border-slate-100"><td className="p-2">{x.colaboradorNome}</td><td className="p-2">{x.score_final_merito}</td><td className="p-2">{x.posicao_y_desempenho}</td><td className="p-2">{x.posicao_x_potencial}</td></tr>)}</tbody></table></div>}
+      </section>
+    </>}
+  </div>;
 };
-
 export default GestorDashboardPage;
