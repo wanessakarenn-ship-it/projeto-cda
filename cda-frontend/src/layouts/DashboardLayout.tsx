@@ -13,11 +13,8 @@ export const DashboardLayout: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <div className="flex h-screen w-full bg-[#F4F6FB] overflow-hidden font-sans antialiased selection:bg-indigo-600/10 selection:text-indigo-900 relative">
+    <div className="flex h-screen w-full bg-slate-50 overflow-hidden font-sans antialiased selection:bg-indigo-600/10 selection:text-indigo-900 relative">
       
-      {/* 🔮 Efeitos de Glow Suaves no Fundo */}
-      <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-500/5 blur-[100px] pointer-events-none z-0" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-purple-500/5 blur-[100px] pointer-events-none z-0" />
 
       {/* Sidebar Responsiva */}
       <Sidebar mobileOpen={mobileOpen} onClose={() => setMobileOpen(false)} />
@@ -32,7 +29,7 @@ export const DashboardLayout: React.FC = () => {
           role="main"
           className="flex-1 overflow-y-auto overflow-x-hidden scroll-smooth bg-transparent flex flex-col"
         >
-          <div className="flex-1 w-full max-w-[1600px] mx-auto p-4 md:p-8 lg:p-10 animate-in fade-in slide-in-from-bottom-2 duration-700">
+          <div className="flex-1 w-full max-w-[1600px] mx-auto p-4 md:p-6 lg:p-8 animate-in fade-in slide-in-from-bottom-2 duration-700">
 
             {/* Contexto de Avaliação */}
             <AvaliacaoProvider>
@@ -43,7 +40,7 @@ export const DashboardLayout: React.FC = () => {
 
           {/* Rodapé */}
           <footer className="px-10 py-8 text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] text-right mt-auto border-t border-slate-200/50">
-            CDA 2026 © v1.0.4 — Sistema de Inteligência em Performance
+            CDA 2026 · Projeto Integrador · Ambiente demonstrativo
           </footer>
         </main>
       </div>

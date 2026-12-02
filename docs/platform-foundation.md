@@ -31,3 +31,9 @@ A stack atual permanece. Nenhuma migração ou deploy é autorizada por este doc
 
 ## Incremento de avaliações e Nine Box
 Rotas específicas autenticadas anteriores ao CRUD ADMIN-only: liderados, ciclos ativos, avaliação de gestor, liderança e autoavaliação, Nine Box por equipe. Gravação transacional de notas normalizadas 0–10, pesos do catálogo, participante e avaliador vinculados, bloqueio de duplicidade. Critérios necessários: Entregas, Comportamento, Suporte da liderança, Clareza da liderança. Sem alteração de banco nesta etapa. Formulários de gestor/liderança selecionam ciclo; autoavaliação ainda precisa de interface. Nine Box não substitui erro por mocks; cálculo de potencial independente ainda pendente. Demais rotas continuam restritas e não homologadas.
+
+## Incremento visual e dashboard de gestão
+- Cabeçalho contextual sem navegação duplicada ou ações sem implementação; sidebar compacta; identificação explícita de ambiente demonstrativo.
+- Dashboard de gestão consulta liderados e Nine Box, seleciona ciclo com resultados e calcula médias em escala 0–10 convertida para percentual; ausência de dados e erro não são confundidos com zero. Competências não são apresentadas como medida independente de potencial.
+- Base Supabase verificada: 36 pessoas e contas sintéticas (6 gestores), 6 cargos, 12 competências, 3 novos ciclos, 108 participações, 48 metas, 60 avaliações, 120 notas, 60 Nine Box, 18 trilhas. Administrador preservado. Senhas de contas fictícias aleatórias; acesso demonstrativo ainda deve ser configurado. Script de população não versionado nesta rodada.
+- Build, validação visual e testes de integração pendentes.
