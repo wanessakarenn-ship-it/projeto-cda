@@ -15,6 +15,7 @@ export const NineBoxPage: React.FC = () => {
   const { user } = useAuth();
   const [colaboradores, setColaboradores] = useState<NineBoxItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [viewMode, setViewMode] = useState<'matrix' | 'list'>('matrix');
 
   useEffect(() => {
@@ -29,8 +30,9 @@ export const NineBoxPage: React.FC = () => {
             const potentialScore = item.score_competencias ? parseFloat(item.score_competencias) : 0;
             const potencialValue = potentialScore <= 10 ? Math.round(potentialScore * 10) : Math.round(potentialScore);
 
-            const y = item.posicao_y_desempenho || 'Médio';
-            const x = item.posicao_x_potencial || 'Médio';
+            const normalize = (value: unknown) => ({alto:'Alto',medio:'Médio',baixo:'Baixo'} as Record<string,string>)[String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()] || 'Não classificado';
+            const y = normalize(item.posicao_y_desempenho);
+            const x = normalize(item.posicao_x_potencial);
 
             return {
               id: item.id,
@@ -42,23 +44,12 @@ export const NineBoxPage: React.FC = () => {
           });
           setColaboradores(mapped);
         } else {
-          // Default mock data if empty
-          setColaboradores([
-            { id: 1, nome: 'Ana García', merito: 85, potencial: 90, quadrante: 'Alto / Alto' },
-            { id: 2, nome: 'Carlos Mendes', merito: 78, potencial: 65, quadrante: 'Médio / Médio' },
-            { id: 3, nome: 'Marina Lopes', merito: 92, potencial: 88, quadrante: 'Alto / Alto' },
-            { id: 4, nome: 'João Pedro', merito: 55, potencial: 45, quadrante: 'Baixo / Baixo' },
-          ]);
+          setColaboradores([]);
         }
       } catch (err) {
         console.error('Erro ao buscar dados do Nine Box:', err);
-        // Fallback mock data
-        setColaboradores([
-          { id: 1, nome: 'Ana García', merito: 85, potencial: 90, quadrante: 'Alto / Alto' },
-          { id: 2, nome: 'Carlos Mendes', merito: 78, potencial: 65, quadrante: 'Médio / Médio' },
-          { id: 3, nome: 'Marina Lopes', merito: 92, potencial: 88, quadrante: 'Alto / Alto' },
-          { id: 4, nome: 'João Pedro', merito: 55, potencial: 45, quadrante: 'Baixo / Baixo' },
-        ]);
+        setColaboradores([]);
+        setError(true);
       } finally {
         setLoading(false);
       }
@@ -144,6 +135,7 @@ export const NineBoxPage: React.FC = () => {
         </div>
       </header>
 
+      {error ? <p role="alert" className="p-4 rounded-xl bg-amber-50 text-amber-900">Não foi possível consultar a matriz. Nenhum dado simulado foi exibido.</p> : colaboradores.length === 0 ? <p className="p-4 rounded-xl bg-slate-100">Nenhum posicionamento registrado para a equipe.</p> : null}
       {/* Grid Nine Box (3x3) - Visível no desktop ou se selecionado no mobile */}
       <div className={`w-full overflow-x-auto custom-scrollbar ${viewMode === 'list' ? 'hidden md:block' : 'block'}`}>
         <div className="min-w-[850px] flex gap-4 pt-4 pr-4 pb-4">

@@ -28,3 +28,6 @@ A stack atual permanece. Nenhuma migração ou deploy é autorizada por este doc
 - Consulta de referência no banco: 1 ciclo, 0 competências, 2 colaboradores ativos, 0 vinculados. Nenhum dado alterado.
 - UI diferencia falha de consulta de zero real e oferece nova tentativa.
 - Aceite pendente: 401 sem token, 403 perfil não ADMIN, 200 ADMIN com valores consistentes, 503 em falha do banco, teste frontend e build. Não publicar esta branch antes de resolver autorização granular.
+
+## Incremento de avaliações e Nine Box
+Rotas específicas autenticadas anteriores ao CRUD ADMIN-only: liderados, ciclos ativos, avaliação de gestor, liderança e autoavaliação, Nine Box por equipe. Gravação transacional de notas normalizadas 0–10, pesos do catálogo, participante e avaliador vinculados, bloqueio de duplicidade. Critérios necessários: Entregas, Comportamento, Suporte da liderança, Clareza da liderança. Sem alteração de banco nesta etapa. Formulários de gestor/liderança selecionam ciclo; autoavaliação ainda precisa de interface. Nine Box não substitui erro por mocks; cálculo de potencial independente ainda pendente. Demais rotas continuam restritas e não homologadas.

@@ -13,6 +13,9 @@ export function AvaliacaoGestor() {
   const [selectedColab, setSelectedColab] = useState('');
   const [notas, setNotas] = useState({ entrega: 0, comportamento: 0 });
   const [loading, setLoading] = useState(true);
+  const [ciclos, setCiclos] = useState<Array<{id:number;nome:string}>>([]);
+  const [ciclo, setCiclo] = useState('');
+  useEffect(() => { api.get('/performance/ciclos-ativos').then(r=>setCiclos(r.data)).catch(()=>setCiclos([])); }, []);
 
   useEffect(() => {
     // Busca liderados do gestor logado
@@ -29,13 +32,14 @@ export function AvaliacaoGestor() {
   }, []);
 
   const handleSubmit = async () => {
+    if (!ciclo) return alert('Selecione um ciclo ativo');
     if (!selectedColab) return alert("Selecione um colaborador");
 
     try {
       // Ajustado para a rota correta do AvaliacaoController
       await api.post(`/avaliacoes/gestor/${selectedColab}`, {
         notas,
-        cicloId: 1 // No futuro, buscar o ciclo ativo dinamicamente
+        cicloId: Number(ciclo)
       });
       alert("Avaliação do colaborador enviada com sucesso!");
     } catch (error) {
@@ -49,6 +53,7 @@ export function AvaliacaoGestor() {
       <div className="bg-white p-8 border border-slate-200 rounded-[2rem] shadow-sm">
         <h2 className="text-2xl font-black text-slate-900 tracking-tight mb-4">Avaliar Desempenho do Time</h2>
         
+        <label className="block text-sm font-semibold mb-4">Ciclo ativo<select className="block w-full border rounded-lg p-2 mt-1" value={ciclo} onChange={e=>setCiclo(e.target.value)}><option value="">Selecione um ciclo</option>{ciclos.map(c=><option key={c.id} value={c.id}>{c.nome}</option>)}</select></label>
         {loading ? (
           <div className="flex items-center gap-2 text-slate-500 py-6">
             <Loader2 size={16} className="animate-spin text-indigo-650" />
