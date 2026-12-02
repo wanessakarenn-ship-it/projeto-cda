@@ -6,6 +6,7 @@ import { roleMiddleware } from './middlewares/roleMiddleware';
 
 // Importação das Rotas
 import healthRoutes from './routes/health';
+import adminRoutes from './routes/adminRoutes';
 import authRoutes from './routes/authRoutes';
 import usuarioRoutes from './routes/usuarioRoutes';
 import cicloColaboradorRoutes from './routes/cicloColaboradorRoutes';
@@ -60,6 +61,7 @@ app.use(express.json({ limit: '256kb' }));
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api', authMiddleware);
+app.use('/api/admin', roleMiddleware(['ADMIN']), adminRoutes);
 app.use('/api/usuarios', usuarioRoutes); // Centraliza login (/me) e gestão
 app.use('/api/ciclos-colaborador', roleMiddleware(['ADMIN']), cicloColaboradorRoutes);
 app.use('/api/ciclos-desempenho', roleMiddleware(['ADMIN']), cicloDesempenhoRoutes);

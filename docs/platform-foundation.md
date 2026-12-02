@@ -21,3 +21,10 @@ Projeto integrador full stack para ciclos de desempenho, competências, metas, a
 8. Homologação: CI, testes de integração/E2E, backups restauráveis, observabilidade, privacidade e documentação.
 
 A stack atual permanece. Nenhuma migração ou deploy é autorizada por este documento. Dados de demonstração devem ser sintéticos.
+
+## Diagnóstico do dashboard administrativo
+- Frontend consultava GET /admin/stats sem rota correspondente no backend; falhas eram exibidas como zeros.
+- Adicionada rota protegida ADMIN com contagens reais e percentual de colaboradores ativos vinculados a usuários (N/A sem colaboradores). Não é uma medida geral de integridade.
+- Consulta de referência no banco: 1 ciclo, 0 competências, 2 colaboradores ativos, 0 vinculados. Nenhum dado alterado.
+- UI diferencia falha de consulta de zero real e oferece nova tentativa.
+- Aceite pendente: 401 sem token, 403 perfil não ADMIN, 200 ADMIN com valores consistentes, 503 em falha do banco, teste frontend e build. Não publicar esta branch antes de resolver autorização granular.
