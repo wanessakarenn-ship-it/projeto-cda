@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate, Outlet } from 'react-router-dom';
+import { CareerPage } from '../pages/CareerPage';
 import { DashboardLayout } from '../layouts/DashboardLayout';
 import { useAuth } from '../contexts/AuthContext';
 import type { UserRole } from '../config/navigation';
@@ -83,6 +84,7 @@ export const AppRoutes = () => {
       <Route element={<PrivateRoute />}>
         <Route element={<DashboardLayout />}>
           <Route path="/" element={<HomeRedirect />} />
+          <Route path="/carreira" element={<CareerPage />} />
           
           {/* Módulo Colaborador */}
           <Route path="/avaliacao" element={<AvaliacaoPage />} />

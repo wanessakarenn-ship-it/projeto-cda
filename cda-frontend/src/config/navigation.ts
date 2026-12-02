@@ -19,6 +19,7 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
+  { label: 'Carreira e PDI', path: '/carreira', icon: 'target', roles: ['ADMIN','GESTOR','COLABORADOR'] },
   {
     label: 'Meu Painel',
     path: '/',

@@ -37,3 +37,6 @@ Rotas específicas autenticadas anteriores ao CRUD ADMIN-only: liderados, ciclos
 - Dashboard de gestão consulta liderados e Nine Box, seleciona ciclo com resultados e calcula médias em escala 0–10 convertida para percentual; ausência de dados e erro não são confundidos com zero. Competências não são apresentadas como medida independente de potencial.
 - Base Supabase verificada: 36 pessoas e contas sintéticas (6 gestores), 6 cargos, 12 competências, 3 novos ciclos, 108 participações, 48 metas, 60 avaliações, 120 notas, 60 Nine Box, 18 trilhas. Administrador preservado. Senhas de contas fictícias aleatórias; acesso demonstrativo ainda deve ser configurado. Script de população não versionado nesta rodada.
 - Build, validação visual e testes de integração pendentes.
+
+## Carreira e desenvolvimento
+Implementada página /carreira e API de trilhas com leitura por escopo, vínculo de planos publicados e transições LIBERADO → EM_ANDAMENTO → CONCLUIDO por administrador ou gestor da equipe. Colaborador consulta a própria trilha. Usa tabelas existentes, sem migração. PDI por ações individuais, feedback e objetivos ainda não implementados. Testes de build, permissões e integração pendentes.
